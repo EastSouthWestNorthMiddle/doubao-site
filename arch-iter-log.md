@@ -4,4 +4,4 @@
 
 | 日期 | 类型 | 细化层级 | 新增模块 | 修正 | commit | 备注 |
 |---|---|---|---|---|---|---|
-| 2026-12-04 | 每日 #1 | L3（新增 3.5 子层） | 10 | 1 | 待填 | 先进封装与 Scale-up 互连：CoWoS / Chiplet / UCIe 3.0 / CoPoS；NVLink 5-6 / UALink / 灵衢 UB / OCP ESUN；整机柜交付 / Neocloud |
+| 2026-12-04 | 每日 #1 | L3（新增 3.5 子层） | 10 | 1 | 0fee09c | 先进封装与 Scale-up 互连：CoWoS / Chiplet / UCIe 3.0 / CoPoS；NVLink 5-6 / UALink / 灵衢 UB / OCP ESUN；整机柜交付 / Neocloud |
