@@ -229,6 +229,22 @@ a{color:inherit;text-decoration:none}
   .ov-layer{grid-template-columns:80px 1fr}
   .ov-layer-num{font-size:18px}
 }
+
+/* ===== 三层下钻：层级/分组折叠 + 子能力 ===== */
+.layer-header{cursor:pointer;user-select:none}
+.layer-header:hover{filter:brightness(1.06)}
+.layer-caret{font-size:11px;opacity:.85;margin-left:auto;padding-left:8px;transition:transform .2s}
+.layer-body.collapsed{display:none}
+.sub-group-title{cursor:pointer;user-select:none}
+.sub-group-title:hover{filter:brightness(.92)}
+.sub-group.collapsed > div:last-child{display:none !important}
+.cap-bar{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+.cap-chip{font-size:11px;padding:3px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--border);color:var(--text-sub);cursor:pointer;transition:all .2s}
+.cap-chip:hover{border-color:var(--l6);color:var(--l6)}
+.cap-chip.active{background:var(--l6);border-color:var(--l6);color:#fff}
+.cap-group{font-size:12px;font-weight:700;color:var(--text-sub);margin:16px 0 8px;padding-left:8px;border-left:3px solid var(--l6)}
+.cap-group:first-child{margin-top:0}
+.cap-group span{font-weight:400;opacity:.7}
 </style>
 </head>
 <body>
@@ -1231,7 +1247,7 @@ const ARCH_DATA = {
           {id:'a2a',name:'A2A协议',desc:'Agent-to-Agent，智能体间通信',license:'open',maturity:'growing',products:[
             {name:'A2A Protocol',type:'open',desc:'Google发起Agent互联标准',url:'https://github.com/google/A2A',install:'',stars:'2k+'}
           ]},
-          {id:'ath',name:'ATH协议',desc:'Agent Transfer Protocol',license:'open',maturity:'emerging'},
+          {id:'ath',name:'ACP/AG-UI协议',desc:'Agent与编辑器、前端的交互标准（原ATH命名有误，已更正）',license:'open',maturity:'emerging'},
           {id:'skill',name:'Skill技能体系',desc:'Agent可调用标准化技能包',license:'open',maturity:'growing'}
         ]}
       ]},
@@ -1397,6 +1413,277 @@ const ARCH_DATA = {
 };
 
 // ===== 今日动态数据 =====
+// ===== 明细增强：子能力 + 代表方案（2026-12-05 补齐 67 个空模块）=====
+const DETAIL_ENRICH = {
+  'physical:tof': {
+    c: [['dToF','单光子直接计时，远距低功耗'],['iToF','相位差间接测距，高分辨率'],['结构光','编码光斑，近距离高精度']],
+    p: [['Azure Kinect SDK','open','微软深度相机SDK，含点云与骨骼','https://github.com/microsoft/Azure-Kinect-Sensor-SDK','dToF'],['Orbbec SDK','open','奥比中光3D相机SDK，结构光与iToF','https://github.com/orbbec/OrbbecSDK','结构光'],['pmdtechnologies','closed','车规级ToF芯片与模组','','dToF'],['舜宇光学','closed','ToF与结构光光学模组','','iToF']]
+  },
+  'physical:force': {
+    c: [['六维力传感','三轴力加三轴力矩同步测量'],['关节力矩','一体化关节力矩感知'],['力控算法','阻抗与导纳控制']],
+    p: [['ATI Industrial Automation','closed','六维力/力矩传感器龙头','','六维力传感'],['宇立仪器 SRI','closed','国产六维力传感器与力控方案','','六维力传感'],['Bota Systems','closed','轻量化力/力矩传感器','','六维力传感'],['ros2_control','open','ROS 2力传感器与关节接口','https://github.com/ros-controls/ros2_controllers','关节力矩']]
+  },
+  'physical:motor': {
+    c: [['伺服驱动','位置速度电流三环控制'],['无框力矩电机','机器人关节直驱'],['关节模组','电机减速器编码器一体']],
+    p: [['ODrive','open','开源高性能伺服驱动器','https://github.com/odriverobotics/ODrive','伺服驱动'],['SimpleFOC','open','开源磁场定向控制库','https://github.com/simplefoc/Arduino-FOC','伺服驱动'],['汇川技术','closed','国产伺服系统与变频器龙头','','伺服驱动'],['埃斯顿','closed','工业机器人与伺服一体化','','关节模组']]
+  },
+  'physical:display': {
+    c: [['Micro-OLED','硅基OLED微显示'],['Micro-LED','高亮长寿命微显示'],['光波导','AR衍射光波导镜片']],
+    p: [['索尼 Micro-OLED','closed','VR/AR微显示屏主力供应商','','Micro-OLED'],['京东方','closed','Micro-OLED与Micro-LED面板','','Micro-LED'],['舜宇光学','closed','AR光波导与光学模组','','光波导'],['Lumus','closed','反射式光波导方案','','光波导']]
+  },
+  'physical:haptic': {
+    c: [['线性马达','宽频振动触觉'],['力反馈外设','机械式力反馈'],['触觉渲染','纹理与材质触觉合成']],
+    p: [['Ultraleap','closed','超声空中触觉反馈','','触觉渲染'],['Immersion','closed','触觉反馈专利与授权方案','','线性马达'],['bHaptics','closed','全身触觉反馈背心','','线性马达'],['OpenXR Haptic','open','Khronos触觉输出接口','https://github.com/KhronosGroup/OpenXR-SDK','触觉渲染']]
+  },
+  'physical:rfid': {
+    c: [['UHF RFID','远距无源标签识别'],['NFC','近场通信与支付'],['读写器','多标签防碰撞读取']],
+    p: [['libnfc','open','开源NFC读写库','https://github.com/nfc-tools/libnfc','NFC'],['Proxmark3','open','RFID/NFC安全研究硬件','https://github.com/RfidResearchGroup/proxmark3','UHF RFID'],['Impinj','closed','UHF RFID芯片与读写器','','UHF RFID'],['复旦微电子','closed','国产RFID与安全芯片','','NFC']]
+  },
+  'physical:industrial': {
+    c: [['六轴多关节','通用焊接装配搬运'],['SCARA','平面高速取放'],['协作机器人','人机共融安全作业']],
+    p: [['ROS-Industrial','open','工业机器人ROS驱动与接口','https://github.com/ros-industrial','六轴多关节'],['KUKA','closed','工业机器人与iiwa协作臂','','六轴多关节'],['FANUC','closed','数控与工业机器人龙头','','六轴多关节'],['埃斯顿','closed','国产工业机器人本体','','SCARA']]
+  },
+  'physical:amr': {
+    c: [['激光SLAM','无轨自然导航'],['集群调度','多机任务分配与避障'],['复合机器人','移动底盘加机械臂']],
+    p: [['Open-RMF','open','开源机器人车队调度框架','https://github.com/open-rmf/rmf','集群调度'],['极智嘉 Geek+','closed','仓储AMR龙头','','集群调度'],['快仓 Quicktron','closed','料箱与潜伏式AMR','','激光SLAM'],['海康机器人','closed','AMR与机器视觉','','复合机器人']]
+  },
+  'physical:exo': {
+    c: [['下肢外骨骼','助行与负重'],['上肢助力','工业托举助力'],['康复训练','步态重建与评估']],
+    p: [['Ekso Bionics','closed','医疗康复外骨骼','','康复训练'],['傅利叶智能','closed','康复机器人与外骨骼','','康复训练'],['迈步机器人','closed','下肢外骨骼与步态训练','','下肢外骨骼'],['傲鲨智能','closed','工业助力外骨骼','','上肢助力']]
+  },
+  'physical:wear': {
+    c: [['健康监测','心率血氧睡眠'],['运动追踪','步态与卡路里'],['独立通信','eSIM独立通话']],
+    p: [['Wear OS','mixed','Google可穿戴系统','','独立通信'],['watchOS','closed','Apple手表系统','','健康监测'],['Gadgetbridge','open','开源手环数据同步','https://github.com/Freeyourgadget/Gadgetbridge','健康监测'],['HarmonyOS 穿戴','closed','华为鸿蒙穿戴生态','','独立通信']]
+  },
+  'physical:gloves': {
+    c: [['手部动捕','指关节姿态捕捉'],['力反馈手套','虚拟抓握阻力'],['数据手套','工业遥操作输入']],
+    p: [['Manus','closed','手指动捕手套','','手部动捕'],['StretchSense','closed','柔性传感动捕手套','','手部动捕'],['CyberGlove','closed','工业级数据手套','','数据手套'],['LucidGloves','open','开源VR触觉手套','https://github.com/LucidVR/lucidgloves','力反馈手套']]
+  },
+  'network:6g': {
+    c: [['太赫兹通信','100GHz以上超宽带宽'],['智能超表面','RIS重构无线信道'],['通感一体','通信与感知共用波形']],
+    p: [['ITU-R IMT-2030框架','open','6G愿景与能力指标','https://www.itu.int/rec/R-REC-M.2160','太赫兹通信'],['中国IMT-2030推进组','open','6G白皮书与试验推进','','通感一体'],['3GPP 6G研究','open','Release 21起6G标准化','https://www.3gpp.org','智能超表面'],['诺基亚 6G试验','closed','6G联合创新与验证','','太赫兹通信']]
+  },
+  'network:nbiot': {
+    c: [['低功耗终端','PSM/eDRX省电'],['广覆盖基站','20dB覆盖增强'],['模组与芯片','低成本单模方案']],
+    p: [['3GPP NB-IoT','open','Release 13窄带物联网标准','https://www.3gpp.org','广覆盖基站'],['移远 BC95','closed','NB-IoT通信模组','','模组与芯片'],['华为 NB-IoT','closed','芯片与基站整体方案','','广覆盖基站'],['Eclipse Leshan','open','开源LwM2M服务端','https://github.com/eclipse-leshan/leshan','低功耗终端']]
+  },
+  'network:roce': {
+    c: [['RDMA协议栈','内核旁路零拷贝'],['无损以太','PFC与ECN调优'],['智能网卡','硬件卸载与可编程']],
+    p: [['rdma-core','open','Linux RDMA用户态库','https://github.com/linux-rdma/rdma-core','RDMA协议栈'],['NVIDIA ConnectX','closed','RoCE智能网卡','','智能网卡'],['阿里云 eRDMA','closed','云上弹性RDMA加速','','RDMA协议栈'],['DPDK','open','用户态数据面开发套件','https://github.com/DPDK/dpdk','智能网卡']]
+  },
+  'network:nvlink': {
+    c: [['GPU间互联','高带宽低延迟点对点'],['NVSwitch交换','机架级全互联'],['内存语义','GPU直接访存']],
+    p: [['NVIDIA NVLink 5','closed','第五代GPU互联，1.8TB/s双向','','GPU间互联'],['NVIDIA NVSwitch','closed','机架级全互联交换','','NVSwitch交换'],['UALink','open','AMD/Intel/博通等开放Scale-up互联','https://ualink.org','GPU间互联']]
+  },
+  'network:ultraeth': {
+    c: [['UE传输层','多路径与包喷洒'],['拥塞控制','CSIG拥塞信号'],['网络集合通信','交换机内集合运算']],
+    p: [['UEC Specification 1.1','open','2026-10发布，强化Scale-up','https://ultraethernet.org','UE传输层'],['libfabric','open','OpenFabrics统一接口实现','https://github.com/ofiwg/libfabric','UE传输层'],['博通 Tomahawk','closed','高密度以太网交换芯片','','网络集合通信']]
+  },
+  'network:fiber': {
+    c: [['400G/800G光模块','数据中心光互连'],['OTN传送','波分复用骨干'],['相干光','长距高速传输']],
+    p: [['OpenROADM','open','开源光网络设备模型','https://github.com/OpenROADM','OTN传送'],['中际旭创','closed','800G光模块主力供应商','','400G/800G光模块'],['华为 OTN','closed','光传送网设备','','OTN传送'],['ITU-T OTN标准','open','G.709光传送网框架','','相干光']]
+  },
+  'network:switch': {
+    c: [['数据中心交换','高密100G/400G端口'],['骨干路由','BGP与SRv6'],['白盒交换机','软硬解耦开放系统']],
+    p: [['SONiC','open','开源网络操作系统','https://github.com/sonic-net/sonic-buildimage','白盒交换机'],['Arista EOS','closed','数据中心交换系统','','数据中心交换'],['华为 CloudEngine','closed','数据中心与园区交换机','','数据中心交换'],['Cisco Nexus','closed','数据中心交换产品线','','骨干路由']]
+  },
+  'network:mec': {
+    c: [['5G MEC','基站侧下沉算力'],['边缘云','区域算力节点'],['云边协同','统一编排与同步']],
+    p: [['ETSI MEC','open','多接入边缘计算标准','https://www.etsi.org/technologies/multi-access-edge-computing','5G MEC'],['KubeEdge','open','云边协同Kubernetes','https://github.com/kubeedge/kubeedge','云边协同'],['阿里云 ENS','closed','边缘节点服务','','边缘云'],['华为 MEC','closed','5G边缘计算方案','','5G MEC']]
+  },
+  'network:cdn': {
+    c: [['边缘缓存','静态内容就近分发'],['动态加速','链路优化回源'],['边缘函数','就近执行轻量逻辑']],
+    p: [['Varnish Cache','open','高性能HTTP缓存','https://github.com/varnishcache/varnish-cache','边缘缓存'],['Nginx','open','反向代理与缓存','https://github.com/nginx/nginx','边缘缓存'],['Cloudflare','closed','全球边缘网络与Workers','','边缘函数'],['阿里云CDN','closed','国内CDN与全站加速','','动态加速']]
+  },
+  'network:tcpip': {
+    c: [['传输层','拥塞控制与重传'],['路由与转发','BGP/OSPF'],['用户态协议栈','内核旁路高性能']],
+    p: [['Linux TCP/IP','open','内核网络协议栈','','传输层'],['lwIP','open','嵌入式轻量TCP/IP','https://github.com/lwip-tcpip/lwip','传输层'],['DPDK','open','用户态数据面开发套件','https://github.com/DPDK/dpdk','用户态协议栈'],['FRRouting','open','开源路由协议套件','https://github.com/FRRouting/frr','路由与转发']]
+  },
+  'network:coap': {
+    c: [['受限设备传输','UDP轻量请求响应'],['LwM2M','设备管理与固件升级'],['观察者模式','资源订阅推送']],
+    p: [['libcoap','open','C语言CoAP实现','https://github.com/obgm/libcoap','受限设备传输'],['Eclipse Californium','open','Java CoAP框架','https://github.com/eclipse-californium/californium','观察者模式'],['Eclipse Leshan','open','开源LwM2M服务端','https://github.com/eclipse-leshan/leshan','LwM2M']]
+  },
+  'hardware:hbm': {
+    c: [['HBM3E','8-12层堆叠高带宽'],['HBM4','2048位接口更宽总线'],['堆叠封装','TSV与先进封装']],
+    p: [['SK hynix HBM4','closed','12层堆叠，2026年量产','','HBM4'],['Samsung HBM4','closed','逻辑基底die方案','','HBM4'],['Micron HBM3E','closed','高能效HBM3E','','HBM3E'],['JEDEC HBM4标准','open','JESD270-4接口规范','https://www.jedec.org','堆叠封装']]
+  },
+  'hardware:ddr': {
+    c: [['DDR5','服务器与PC主内存'],['LPDDR5X','移动端低功耗'],['MRDIMM','多路复用高带宽模组']],
+    p: [['JEDEC DDR5','open','JESD79-5内存标准','https://www.jedec.org','DDR5'],['SK hynix DDR5','closed','服务器DDR5量产','','DDR5'],['长鑫存储 CXMT','closed','国产DRAM','','DDR5'],['澜起科技','closed','内存接口与时钟芯片','','MRDIMM']]
+  },
+  'hardware:cxlmem': {
+    c: [['CXL 3.x','缓存一致互连'],['内存池化','跨主机共享容量'],['内存分层','热冷数据分级']],
+    p: [['CXL Consortium 3.2','open','CXL规范','https://www.computeexpresslink.org','CXL 3.x'],['Linux CXL子系统','open','内核CXL设备支持','https://github.com/torvalds/linux','CXL 3.x'],['MemVerge','closed','内存池化与分层软件','','内存池化'],['澜起科技 CXL控制器','closed','CXL内存扩展控制器','','内存池化']]
+  },
+  'hardware:hdd': {
+    c: [['HAMR','热辅助磁记录提密度'],['氦气封装','低功耗高盘片数'],['近线存储','大容量温数据']],
+    p: [['Seagate Mozaic HAMR','closed','HAMR近线硬盘','','HAMR'],['Western Digital Ultrastar','closed','企业级大容量硬盘','','近线存储'],['希捷 Exos','closed','数据中心硬盘系列','','近线存储']]
+  },
+  'hardware:tape': {
+    c: [['LTO磁带','线性磁带开放标准'],['磁带库','机械手自动换带'],['离线归档','气隙防勒索']],
+    p: [['LTO-10','open','30TB原生容量磁带标准','https://www.lto.org','LTO磁带'],['IBM TS4500','closed','企业磁带库','','磁带库'],['Quantum Scalar','closed','磁带库与归档方案','','磁带库']]
+  },
+  'hardware:topo': {
+    c: [['Fat-Tree','无阻塞分层交换'],['Dragonfly','高基数低直径'],['3D-Torus','多维环面直连']],
+    p: [['NVIDIA Spectrum-X','closed','以太网AI集群网络','','Fat-Tree'],['UEC 拓扑与传输','open','超以太网规范','https://ultraethernet.org','Dragonfly'],['InfiniBand NDR','closed','无损RDMA集群网络','','Fat-Tree']]
+  },
+  'hardware:ups': {
+    c: [['模块化UPS','按需扩容冗余'],['锂电UPS','高能量密度备电'],['智能配电','末端电量监测']],
+    p: [['施耐德 Galaxy','closed','模块化UPS','','模块化UPS'],['维谛 Vertiv','closed','数据中心供配电','','模块化UPS'],['华为 UPS','closed','智能锂电UPS','','锂电UPS'],['科华数据','closed','国产UPS与储能','','智能配电']]
+  },
+  'hardware:generator': {
+    c: [['柴油发电','市电中断后备'],['储能调峰','削峰填谷与瞬态支撑'],['氢燃料电池','零碳备电']],
+    p: [['康明斯','closed','数据中心柴油发电机组','','柴油发电'],['宁德时代 储能','closed','磷酸铁锂储能系统','','储能调峰'],['特斯拉 Megapack','closed','大型储能一体柜','','储能调峰'],['华为数字能源','closed','智能微网与备电','','氢燃料电池']]
+  },
+  'hardware:air': {
+    c: [['风冷','冷热通道封闭'],['冷板液冷','芯片级液冷'],['相变浸没','整机浸没换热']],
+    p: [['维谛','closed','风冷与液冷整体方案','','冷板液冷'],['申菱环境','closed','数据中心温控设备','','风冷'],['曙光数创','closed','相变浸没液冷','','相变浸没'],['OCP 冷却规范','open','开放计算冷却标准','https://www.opencompute.org','冷板液冷']]
+  },
+  'hardware:pue': {
+    c: [['PUE测算','能效比核算'],['余热回收','供热与制冷再利用'],['能效合规','国标与地方要求']],
+    p: [['GB 40879-2021','open','数据中心能效限定值国标','','能效合规'],['Uptime Institute Tier','closed','数据中心等级认证','','能效合规'],['绿色数据中心评价','open','工信部绿色数据中心标准','','PUE测算']]
+  },
+  'softdata:windows': {
+    c: [['桌面系统','生产力与兼容性'],['服务器系统','AD域与虚拟化'],['Linux子系统','WSL原生Linux']],
+    p: [['Windows 11','closed','桌面操作系统','','桌面系统'],['Windows Server 2025','closed','企业服务器系统','','服务器系统'],['WSL2','open','Windows内置Linux子系统','https://github.com/microsoft/WSL','Linux子系统'],['ReactOS','open','开源Windows兼容系统','https://github.com/reactos/reactos','桌面系统']]
+  },
+  'softdata:wide': {
+    c: [['宽列模型','稀疏列族存储'],['分布式一致性','多副本强一致'],['时序扩展','高写入吞吐场景']],
+    p: [['Apache Cassandra','open','去中心化宽列数据库','https://github.com/apache/cassandra','宽列模型'],['Apache HBase','open','Hadoop生态列式存储','https://github.com/apache/hbase','宽列模型'],['ScyllaDB','open','C++高性能Cassandra兼容','https://github.com/scylladb/scylladb','分布式一致性'],['TiKV','open','分布式事务KV','https://github.com/tikv/tikv','分布式一致性']]
+  },
+  'aimodel:continual': {
+    c: [['增量微调','新知识低损注入'],['记忆回放','旧样本防遗忘'],['参数隔离','任务间互不干扰']],
+    p: [['Avalanche','open','持续学习算法库','https://github.com/ContinualAI/avalanche','增量微调'],['Hugging Face PEFT','open','LoRA等参数高效微调','https://github.com/huggingface/peft','参数隔离'],['EWC 弹性权重固化','open','经典正则化防遗忘方法','','记忆回放']]
+  },
+  'aimodel:distill': {
+    c: [['响应蒸馏','软标签模仿'],['特征蒸馏','中间层对齐'],['推理链蒸馏','长思维链迁移']],
+    p: [['MiniLLM','open','微软反向KL蒸馏','https://github.com/microsoft/LMOps','响应蒸馏'],['DistiLLM','open','蒸馏损失与策略优化','https://github.com/jongwooko/distillm','响应蒸馏'],['DeepSeek-R1 蒸馏模型','open','推理链蒸馏到小模型','https://github.com/deepseek-ai/DeepSeek-R1','推理链蒸馏'],['NVIDIA Model Optimizer','closed','量化蒸馏一体工具','','特征蒸馏']]
+  },
+  'aimodel:prune': {
+    c: [['结构化剪枝','整通道整层裁剪'],['稀疏剪枝','非结构化权重稀疏'],['量化协同','剪枝加低比特']],
+    p: [['SparseGPT','open','一次性大模型稀疏剪枝','https://github.com/IST-DASLab/sparsegpt','稀疏剪枝'],['LLM-Pruner','open','结构化剪枝工具','https://github.com/horseee/LLM-Pruner','结构化剪枝'],['Wanda','open','权重重要性剪枝','https://github.com/locuslab/wanda','稀疏剪枝'],['TensorRT Model Optimizer','closed','剪枝量化部署工具链','','量化协同']]
+  },
+  'aieng:evolayer': {
+    c: [['经验沉淀','轨迹转可复用技能'],['自我反思','失败归因与修正'],['技能自生成','自动编写新工具']],
+    p: [['Voyager','open','Minecraft终身学习智能体','https://github.com/MineDojo/Voyager','技能自生成'],['Reflexion','open','语言反馈自我改进','https://github.com/noahshinn/reflexion','自我反思'],['Darwin Godel Machine','open','自修改智能体','https://github.com/jennyzzt/dgm','自我反思'],['EvoPrompt','open','进化式提示优化','','经验沉淀']]
+  },
+  'aieng:coze': {
+    c: [['智能体编排','可视化流程搭建'],['知识库','文档切片与检索'],['多渠道发布','飞书微信抖音']],
+    p: [['Coze Studio','open','字节开源智能体开发平台','https://github.com/coze-dev/coze-studio','智能体编排'],['扣子 coze.cn','closed','字节Agent托管平台','https://www.coze.cn','多渠道发布'],['Coze Loop','open','智能体评测与观测','https://github.com/coze-dev/coze-loop','知识库']]
+  },
+  'aieng:yuanqi': {
+    c: [['公众号知识库','文章一键转库'],['工作流编排','零代码流程'],['微信生态发布','客服与企微']],
+    p: [['腾讯元器','closed','零代码智能体创作平台','https://yuanqi.tencent.com','公众号知识库'],['微信客服接入','closed','智能体承接微信咨询','','微信生态发布'],['腾讯云智能体开发平台','closed','企业级Agent ADP','','工作流编排']]
+  },
+  'aieng:appbuilder': {
+    c: [['文心底座','ERNIE模型族'],['组件工具链','检索与插件'],['产业模板','政务制造零售']],
+    p: [['百度千帆AppBuilder','closed','产业级智能体开发平台','https://qianfan.cloud.baidu.com','产业模板'],['文心大模型','closed','ERNIE系列基座','','文心底座'],['千帆ModelBuilder','closed','模型精调与部署','','组件工具链']]
+  },
+  'aieng:bailian': {
+    c: [['Agent 2.0','自主规划调用工具'],['工作流','可视化节点编排'],['模型广场','通义与第三方模型']],
+    p: [['阿里云百炼','closed','全链路AI应用运营平台','https://bailian.console.aliyun.com','Agent 2.0'],['通义千问 Qwen','open','开源模型族','https://github.com/QwenLM/Qwen3','模型广场'],['百炼MCP市场','closed','千余MCP服务接入','','工作流']]
+  },
+  'aieng:ath': {
+    c: [['Agent-Client','编辑器与Agent通信'],['Agent-UI','事件流驱动前端'],['编辑器集成','本地Agent接入IDE']],
+    p: [['Agent Client Protocol','open','Zed发起，编辑器与Agent标准','https://github.com/agentclientprotocol/agent-client-protocol','Agent-Client'],['AG-UI','open','Agent与前端界面事件协议','https://github.com/ag-ui-protocol/ag-ui','Agent-UI']]
+  },
+  'aieng:skill': {
+    c: [['技能定义','结构化指令与脚本'],['渐进加载','按需读取省上下文'],['权限边界','工具与文件白名单']],
+    p: [['Agent Skills 规范','open','Anthropic发起的SKILL.md开放规范','https://code.claude.com/docs/en/skills','技能定义'],['Claude Code Skills','closed','官方技能库与运行时','','渐进加载'],['MCP 工具封装','open','技能调用外部工具','https://github.com/modelcontextprotocol/servers','权限边界']]
+  },
+  'appsec:miniapp': {
+    c: [['微信小程序','社交与支付入口'],['支付宝小程序','生活服务入口'],['跨端框架','一套代码多端']],
+    p: [['微信小程序','closed','微信开放平台应用形态','https://developers.weixin.qq.com/miniprogram/dev/framework/','微信小程序'],['支付宝小程序','closed','支付宝开放平台应用形态','','支付宝小程序'],['Taro','open','京东开源跨端框架','https://github.com/NervJS/taro','跨端框架'],['uni-app','open','DCloud跨端框架','https://github.com/dcloudio/uni-app','跨端框架']]
+  },
+  'appsec:zerotrust': {
+    c: [['身份代理','应用隐身与鉴权'],['微隔离','东西向流量管控'],['持续验证','动态风险评估']],
+    p: [['OpenZiti','open','开源零信任网络','https://github.com/openziti/ziti','身份代理'],['Pomerium','open','身份感知访问代理','https://github.com/pomerium/pomerium','身份代理'],['Cloudflare Zero Trust','closed','SASE与访问代理','','持续验证'],['奇安信 零信任','closed','国产零信任体系','','微隔离']]
+  },
+  'appsec:finance': {
+    c: [['智能风控','反欺诈与信用评分'],['量化投研','因子与回测'],['智能投顾','资产配置建议']],
+    p: [['Qlib','open','微软量化投研平台','https://github.com/microsoft/qlib','量化投研'],['FinRL','open','金融强化学习框架','https://github.com/AI4Finance-Foundation/FinRL','量化投研'],['恒生电子','closed','券商与基金核心系统','','智能风控'],['蚂蚁数科','closed','风控与隐私计算','','智能风控']]
+  },
+  'appsec:education': {
+    c: [['个性化学习','知识图谱路径'],['智能批改','作业与作文批改'],['AI教师','口语与答疑']],
+    p: [['Open edX','open','开源在线学习平台','https://github.com/openedx/edx-platform','个性化学习'],['科大讯飞智慧教育','closed','精准教学与考评','','智能批改'],['作业帮','closed','题库与AI答疑','','AI教师'],['Khanmigo','closed','可汗学院AI助教','','AI教师']]
+  },
+  'appsec:retail': {
+    c: [['智能推荐','千人千面'],['无人店','视觉与重力识别'],['供应链优化','补货与库存']],
+    p: [['Odoo','open','开源ERP与零售管理','https://github.com/odoo/odoo','供应链优化'],['Apache OFBiz','open','开源电商与ERP','https://github.com/apache/ofbiz-framework','供应链优化'],['阿里零售云','closed','零售数字化中台','','智能推荐'],['京东零售','closed','供应链与履约能力','','无人店']]
+  },
+  'appsec:logistics': {
+    c: [['路径优化','车货匹配与调度'],['无人配送','末端自动配送'],['仓储调度','波次与拣选']],
+    p: [['Google OR-Tools','open','路径与调度优化库','https://github.com/google/or-tools','路径优化'],['OpenBoxes','open','开源仓储与库存管理','https://github.com/openboxes/openboxes','仓储调度'],['菜鸟','closed','仓储与末端网络','','无人配送'],['顺丰科技','closed','物流数字化系统','','路径优化']]
+  },
+  'appsec:agriculture': {
+    c: [['精准农业','变量施肥与灌溉'],['病虫害识别','图像诊断'],['农机自动驾驶','北斗导航作业']],
+    p: [['FarmBot','open','开源精准农业机器人','https://github.com/FarmBot/FarmBot-Web-App','精准农业'],['AgOpenGPS','open','开源农机自动驾驶','https://github.com/AgOpenGPS-Official/AgOpenGPS','农机自动驾驶'],['极飞科技','closed','农业无人机与自驾仪','','农机自动驾驶'],['大疆农业','closed','植保无人机','','病虫害识别']]
+  },
+  'appsec:government': {
+    c: [['智能审批','材料预审与流转'],['城市大脑','交通与应急调度'],['公共安全','视频与风险预警']],
+    p: [['数字广东','closed','粤省事与政务云','','智能审批'],['太极股份','closed','政务信息化总集成','','城市大脑'],['新华三','closed','政务云与城市大脑','','城市大脑'],['政务大模型','closed','政务问答与公文辅助','','智能审批']]
+  },
+  'appsec:assistant': {
+    c: [['通用对话','日常问答与写作'],['长文档处理','摘要与检索'],['多模态','图文音视频理解']],
+    p: [['ChatGPT','closed','OpenAI通用助手','','通用对话'],['豆包','closed','字节通用AI助手','','多模态'],['Kimi','closed','月之暗面长文本助手','','长文档处理'],['Open WebUI','open','自托管多模型界面','https://github.com/open-webui/open-webui','通用对话']]
+  },
+  'appsec:aidesign': {
+    c: [['文生图','风格与构图控制'],['设计协作','稿件的AI辅助'],['视频生成','图生视频与运镜']],
+    p: [['Midjourney','closed','文生图与风格化','','文生图'],['可灵 Kling','closed','快手视频生成','','视频生成'],['ComfyUI','open','节点式生成工作流','https://github.com/comfyanonymous/ComfyUI','文生图'],['Figma AI','closed','设计稿智能生成','','设计协作']]
+  },
+  'appsec:aicontent': {
+    c: [['文生视频','脚本到成片'],['音乐生成','配乐与歌声'],['3D生成','模型与场景']],
+    p: [['Sora','closed','OpenAI视频生成','','文生视频'],['Runway','closed','视频生成与编辑','','文生视频'],['剪映','closed','AI剪辑与数字人','','文生视频'],['AnimateDiff','open','开源视频动画生成','https://github.com/guoyww/AnimateDiff','文生视频']]
+  },
+  'appsec:aisearch': {
+    c: [['答案引擎','直接给出结论'],['深度研究','多步检索综述'],['多源引用','来源可追溯']],
+    p: [['Perplexity','closed','AI答案搜索引擎','','答案引擎'],['秘塔AI搜索','closed','中文无广告AI搜索','','深度研究'],['SearXNG','open','开源元搜索','https://github.com/searxng/searxng','多源引用'],['Perplexica','open','开源AI搜索','https://github.com/ItzCrazyKns/Perplexica','答案引擎']]
+  },
+  'appsec:gui': {
+    c: [['桌面GUI','原生与跨端桌面'],['Web前端','浏览器应用'],['低摩擦交互','少点击高密度']],
+    p: [['React','open','前端组件框架','https://github.com/facebook/react','Web前端'],['Electron','open','跨平台桌面应用','https://github.com/electron/electron','桌面GUI'],['Tauri','open','轻量桌面应用框架','https://github.com/tauri-apps/tauri','桌面GUI'],['Qt','open','原生跨平台GUI','https://github.com/qt/qtbase','桌面GUI']]
+  },
+  'appsec:voice': {
+    c: [['远场拾音','降噪与回声消除'],['语音识别','流式转写'],['语音合成','情感与音色克隆']],
+    p: [['Whisper','open','OpenAI多语种ASR','https://github.com/openai/whisper','语音识别'],['FunASR','open','阿里达摩院语音工具链','https://github.com/modelscope/FunASR','语音识别'],['ElevenLabs','closed','情感语音合成','','语音合成'],['科大讯飞','closed','中文语音全栈','','远场拾音']]
+  },
+  'appsec:gesture': {
+    c: [['手势识别','手部关键点'],['眼动追踪','注视与意图'],['空中交互','无接触控制']],
+    p: [['MediaPipe','open','Google手部与姿态识别','https://github.com/google-ai-edge/mediapipe','手势识别'],['Tobii','closed','眼动追踪硬件与算法','','眼动追踪'],['Ultraleap','closed','手部追踪与空中触觉','','空中交互']]
+  },
+  'appsec:bciux': {
+    c: [['意念控制','运动想象解码'],['神经反馈','注意力训练'],['非侵入解码','EEG信号处理']],
+    p: [['OpenBCI','open','开源脑机接口','https://github.com/OpenBCI/OpenBCI_GUI','非侵入解码'],['Emotiv','closed','消费级EEG头环','','神经反馈'],['Neurable','closed','免手操作BCI','','意念控制']]
+  },
+  'appsec:xr': {
+    c: [['空间定位','Inside-out追踪'],['手势眼动','自然输入'],['沉浸渲染','高刷低延迟']],
+    p: [['OpenXR','open','Khronos跨设备XR接口','https://github.com/KhronosGroup/OpenXR-SDK','空间定位'],['Meta Quest','closed','消费级VR一体机','','沉浸渲染'],['Apple Vision Pro','closed','空间计算设备','','手势眼动'],['PICO','closed','国产VR一体机','','沉浸渲染']]
+  },
+  'appsec:hapticux': {
+    c: [['力反馈','抓握与阻力'],['触觉渲染','材质与纹理'],['远程操作','遥操作临场感']],
+    p: [['OpenXR Haptic','open','跨设备触觉输出','https://github.com/KhronosGroup/OpenXR-SDK','触觉渲染'],['Ultraleap','closed','空中触觉反馈','','触觉渲染'],['Teslasuit','closed','全身触觉与动捕服','','力反馈']]
+  },
+  'appsec:multimodal': {
+    c: [['语音视觉融合','实时多模态对话'],['实时对话','低延迟打断'],['情境感知','环境与屏幕理解']],
+    p: [['Gemini Live','closed','Google实时多模态','','实时对话'],['GPT-4o','closed','OpenAI全模态模型','','语音视觉融合'],['Qwen-Omni','open','阿里全模态开源模型','https://github.com/QwenLM/Qwen2.5-Omni','语音视觉融合'],['LLaVA','open','开源视觉语言模型','https://github.com/haotian-liu/LLaVA','情境感知']]
+  },
+  'appsec:datasec': {
+    c: [['加密与密钥','KMS与信封加密'],['数据脱敏','静态与动态脱敏'],['访问控制','最小权限与审计']],
+    p: [['HashiCorp Vault','open','密钥与凭据管理','https://github.com/hashicorp/vault','加密与密钥'],['OpenBAO','open','Vault开源分支','https://github.com/openbao/openbao','加密与密钥'],['阿里云数据安全中心','closed','分类分级与审计','','数据脱敏'],['深信服','closed','数据防泄漏与零信任','','访问控制']]
+  },
+  'appsec:netsec': {
+    c: [['边界防护','防火墙与WAF'],['入侵检测','流量与主机告警'],['安全运营','SIEM与编排']],
+    p: [['Suricata','open','开源IDS/IPS引擎','https://github.com/OISF/suricata','入侵检测'],['Zeek','open','网络安全监控框架','https://github.com/zeek/zeek','入侵检测'],['Wazuh','open','开源SIEM与XDR','https://github.com/wazuh/wazuh','安全运营'],['Palo Alto','closed','下一代防火墙','','边界防护']]
+  },
+  'appsec:privacy': {
+    c: [['合规评估','DPIA与影响评估'],['数据出境','跨境传输路径'],['算法备案','生成式AI备案']],
+    p: [['GDPR','open','欧盟通用数据保护条例','https://gdpr-info.eu','合规评估'],['个人信息保护法','open','中国个人信息保护法','','合规评估'],['EU AI Act','open','欧盟人工智能法案','https://artificialintelligenceact.eu','算法备案'],['OneTrust','closed','隐私合规管理平台','','数据出境']]
+  },
+  'appsec:aiglue': {
+    c: [['算法透明','可解释与披露'],['偏见检测','公平性度量'],['内容溯源','水印与来源凭证']],
+    p: [['NIST AI RMF','open','AI风险管理框架','https://www.nist.gov/itl/ai-risk-management-framework','算法透明'],['ISO/IEC 42001','open','AI管理体系标准','https://www.iso.org/standard/42001','算法透明'],['IBM AI Fairness 360','open','偏见检测工具包','https://github.com/Trusted-AI/AIF360','偏见检测'],['C2PA','open','内容来源与真实性标准','https://c2pa.org','内容溯源']]
+  },
+};
 const DAILY_NEWS = [
     {cat:'大模型', text:'MiniMax 开源 M4：2.74 万亿参数、1M 上下文，KV 缓存下沉 SSD', detail:'12月4日，MiniMax 发布并开源多模态 MoE 模型 M4，总参数 2.74 万亿、每 Token 激活 66B，上下文窗口 100 万 Token。关键改动是把长上下文所需的 KV 缓存按需从 SSD 预读，降低对 HBM 的依赖，官方称可在多种芯片生态上释放更多算力。同步开放权重与推理代码，定位为「算力约束下的智能前沿」。', source:'MiniMax 官方 / GIGAZINE', url:'https://www.minimax.io/blog/m4'},
     {cat:'大模型', text:'中国电信发布星辰 Xing4.1-Preview：从芯片到框架全流程国产化', detail:'12月4日，中国电信发布星辰大模型新成员 Xing4.1-Preview，采用 MoE 混合专家架构，基于国产芯片与国产框架完成训练，实现芯片、框架、训练全流程国产化，以及数据、模型、推理全链路自主研发。模型重点面向代码编程与长程复杂智能体任务，官方称将提升复杂任务执行能力，为国产 AI 普惠应用提供技术支撑。', source:'证券时报·e公司 / 腾讯新闻', url:'http://news.qq.com/rain/a/20261204A0C7N600'},
@@ -2091,15 +2378,16 @@ function renderArchPage(containerId, data) {
   }
   data.layers.forEach((layer, li) => {
     html += '<div class="arch-layer">';
-    html += '<div class="layer-header" style="background:var(--' + layer.color + ')">';
+    html += '<div class="layer-header" style="background:var(--' + layer.color + ')" onclick="toggleLayer(this)" title="点击收起/展开该层">';
     html += '<span class="layer-num">' + layer.num + '</span>';
     html += '<span class="layer-title">' + layer.title + '</span>';
     html += '<span class="layer-desc">' + layer.desc + '</span>';
+    html += '<span class="layer-caret">▾</span>';
     html += '</div>';
     html += '<div class="layer-body" style="background:var(--' + layer.color + '-bg)">';
     layer.groups.forEach(group => {
       html += '<div class="sub-group">';
-      html += '<div class="sub-group-title" style="color:var(--' + layer.color + ')">' + group.name + '</div>';
+      html += '<div class="sub-group-title" style="color:var(--' + layer.color + ')" onclick="toggleGroup(this)" title="点击收起/展开该分组">' + group.name + '<span class="layer-caret">▾</span></div>';
       html += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px">';
       group.modules.forEach(mod => {
         const licText = mod.license === 'open' ? '开源' : mod.license === 'closed' ? '闭源' : '混合';
@@ -2122,8 +2410,11 @@ function renderArchPage(containerId, data) {
   container.innerHTML = html;
 }
 
-// 详情面板
+// 详情面板（三层：模块 → 子能力 → 代表方案）
 let currentMod = null;
+let currentTab = 'open';
+let currentCap = null;
+
 function showDetail(modId, containerId, layerIdx) {
   const data = ARCH_DATA[containerId.replace('Content','')];
   let mod = null;
@@ -2132,19 +2423,49 @@ function showDetail(modId, containerId, layerIdx) {
   });
   if (!mod) return;
   currentMod = mod;
+  currentTab = 'open';
+  currentCap = null;
   $('detailTitle').textContent = mod.name;
   $('detailLayer').textContent = data.layers[layerIdx].title + ' · ' + mod.desc;
-  
+
   let body = '<div class="detail-section"><div class="detail-desc">' + mod.desc + '</div>';
   body += '<div class="tab-bar">';
   body += '<button class="tab-btn active" onclick="switchTab(\'open\',this)">开源方案</button>';
   body += '<button class="tab-btn" onclick="switchTab(\'closed\',this)">闭源/商业方案</button>';
   body += '</div>';
+  body += '<div id="capBar"></div>';
   body += '<div id="tabContent"></div></div>';
   $('detailBody').innerHTML = body;
+  renderCapBar();
   renderTab('open');
   $('detailOverlay').classList.add('show');
   $('detailPanel').classList.add('show');
+}
+
+function renderCapBar() {
+  const bar = $('capBar');
+  if (!bar) return;
+  if (!currentMod || !currentMod.caps || !currentMod.caps.length) { bar.innerHTML = ''; return; }
+  let html = '<div class="cap-bar"><span class="cap-chip' + (currentCap === null ? ' active' : '') + '" onclick="setCap(null)">全部子能力</span>';
+  currentMod.caps.forEach(c => {
+    html += '<span class="cap-chip' + (currentCap === c.n ? ' active' : '') + '" onclick="setCap(\'' + c.n + '\')" title="' + (c.d || '') + '">' + c.n + '</span>';
+  });
+  html += '</div>';
+  bar.innerHTML = html;
+}
+
+function setCap(cap) {
+  currentCap = cap;
+  renderCapBar();
+  if (cap && currentMod && currentMod.products) {
+    const inTab = currentMod.products.filter(p => (currentTab === 'open' ? p.type === 'open' : p.type !== 'open') && p.cap === cap).length;
+    const inOther = currentMod.products.filter(p => (currentTab === 'open' ? p.type !== 'open' : p.type === 'open') && p.cap === cap).length;
+    if (!inTab && inOther) {
+      currentTab = currentTab === 'open' ? 'closed' : 'open';
+      document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', currentTab === (i === 0 ? 'open' : 'closed')));
+    }
+  }
+  renderTab(currentTab);
 }
 
 function switchTab(type, btn) {
@@ -2153,29 +2474,66 @@ function switchTab(type, btn) {
   renderTab(type);
 }
 
+function productCard(p) {
+  let h = '<div class="product-item ' + (p.type === 'open' ? 'open-source' : 'closed-source') + '">';
+  h += '<div class="product-name">' + p.name;
+  if (p.stars) h += '<span class="tag open">' + p.stars + ' Stars</span>';
+  h += '</div>';
+  if (p.desc) h += '<div class="product-desc">' + p.desc + '</div>';
+  if (p.url) h += '<a class="product-link" href="' + p.url + '" target="_blank">→ 访问 GitHub / 官网</a>';
+  if (p.install) h += '<div class="install-cmd">' + p.install + '</div>';
+  h += '</div>';
+  return h;
+}
+
 function renderTab(type) {
-  if (!currentMod || !currentMod.products) {
-    $('tabContent').innerHTML = '<div style="color:var(--text-sub);font-size:13px">暂无详细产品信息</div>';
+  currentTab = type;
+  const box = $('tabContent');
+  if (!box) return;
+  if (!currentMod || !currentMod.products || !currentMod.products.length) {
+    box.innerHTML = '<div style="color:var(--text-sub);font-size:13px">暂无详细产品信息</div>';
     return;
   }
   const filtered = currentMod.products.filter(p => type === 'open' ? p.type === 'open' : p.type !== 'open');
-  if (filtered.length === 0) {
-    $('tabContent').innerHTML = '<div style="color:var(--text-sub);font-size:13px">暂无' + (type === 'open' ? '开源' : '闭源') + '方案</div>';
+  const hasCaps = currentMod.caps && currentMod.caps.length;
+  let groups = [];
+  if (hasCaps) {
+    if (currentCap) {
+      groups = [{title: currentCap, desc: (currentMod.caps.find(c => c.n === currentCap) || {}).d || '', items: filtered.filter(p => p.cap === currentCap)}];
+    } else {
+      groups = currentMod.caps.map(c => ({title: c.n, desc: c.d, items: filtered.filter(p => p.cap === c.n)}));
+      const rest = filtered.filter(p => !p.cap || !currentMod.caps.some(c => c.n === p.cap));
+      if (rest.length) groups.push({title: '其他方案', desc: '', items: rest});
+    }
+    groups = groups.filter(g => g.items.length);
+  } else {
+    groups = [{title: '', desc: '', items: filtered}];
+  }
+  if (!groups.length) {
+    box.innerHTML = '<div style="color:var(--text-sub);font-size:13px">暂无' + (type === 'open' ? '开源' : '闭源') + '方案' + (currentCap ? '（' + currentCap + '）' : '') + '</div>';
     return;
   }
-  let html = '<div class="product-list">';
-  filtered.forEach(p => {
-    html += '<div class="product-item ' + (p.type === 'open' ? 'open-source' : 'closed-source') + '">';
-    html += '<div class="product-name">' + p.name;
-    if (p.stars) html += '<span class="tag open">' + p.stars + ' Stars</span>';
-    html += '</div>';
-    if (p.desc) html += '<div class="product-desc">' + p.desc + '</div>';
-    if (p.url) html += '<a class="product-link" href="' + p.url + '" target="_blank">→ 访问 GitHub / 官网</a>';
-    if (p.install) html += '<div class="install-cmd">' + p.install + '</div>';
-    html += '</div>';
+  let html = '';
+  groups.forEach(g => {
+    if (hasCaps && g.title) html += '<div class="cap-group">' + g.title + (g.desc ? ' <span>' + g.desc + '</span>' : '') + '</div>';
+    html += '<div class="product-list">' + g.items.map(productCard).join('') + '</div>';
   });
-  html += '</div>';
-  $('tabContent').innerHTML = html;
+  box.innerHTML = html;
+}
+
+function toggleLayer(header) {
+  const body = header.nextElementSibling;
+  if (!body) return;
+  body.classList.toggle('collapsed');
+  const caret = header.querySelector('.layer-caret');
+  if (caret) caret.textContent = body.classList.contains('collapsed') ? '▸' : '▾';
+}
+
+function toggleGroup(title) {
+  const group = title.parentElement;
+  group.classList.toggle('collapsed');
+  const caret = title.querySelector('.layer-caret');
+  if (caret) caret.textContent = group.classList.contains('collapsed') ? '▸' : '▾';
 }
 
 function closeDetail() {
@@ -2338,6 +2696,21 @@ document.addEventListener('DOMContentLoaded', function() {
   // 搜索
   $('searchInput').addEventListener('keydown', e => {
     if (e.key === 'Enter') searchModules(e.target.value);
+  });
+  // 合并明细增强（子能力 / 代表方案）
+  Object.keys(DETAIL_ENRICH).forEach(key => {
+    const vi = key.indexOf(':');
+    const view = key.slice(0, vi), mid = key.slice(vi + 1);
+    const data = ARCH_DATA[view];
+    if (!data) return;
+    data.layers.forEach(l => l.groups.forEach(g => g.modules.forEach(m => {
+      if (m.id !== mid) return;
+      const e = DETAIL_ENRICH[key];
+      if (!m.products || !m.products.length) {
+        m.products = e.p.map(x => ({name:x[0], type:x[1], desc:x[2], url:x[3] || '', install:'', cap:x[4] || ''}));
+      }
+      m.caps = e.c.map(c => ({n:c[0], d:c[1]}));
+    })));
   });
   // 渲染所有页面
   renderOverview();
