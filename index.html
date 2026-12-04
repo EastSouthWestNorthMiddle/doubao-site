@@ -682,7 +682,7 @@ const ARCH_DATA = {
         {name:'内存与高速存储', modules:[
           {id:'hbm',name:'HBM3e/HBM4',desc:'高带宽内存，AI芯片必备',license:'closed',maturity:'mature'},
           {id:'ddr',name:'DDR5',desc:'通用系统内存',license:'closed',maturity:'mature'},
-          {id:'cxlmem',name:'CXL内存池化',desc:'内存解耦与共享，提升利用率',license:'open',maturity:'emerging'},
+          {id:'cxlmem',name:'CXL内存池化',desc:'内存解耦与共享，提升利用率',license:'open',maturity:'growing'},
           {id:'ssd',name:'NVMe SSD',desc:'高性能固态存储，AI训练数据加载',license:'mixed',maturity:'mature',products:[
             {name:'SPDK',type:'open',desc:'Intel开源NVMe存储性能工具包',url:'https://github.com/spdk/spdk',install:'',stars:'3k+'}
           ]}
@@ -735,6 +735,57 @@ const ARCH_DATA = {
           ]},
           {id:'air',name:'风冷',desc:'传统散热，VCE相变方案免改造',license:'mixed',maturity:'mature'},
           {id:'pue',name:'PUE优化',desc:'数据中心能效指标，目标<1.2',license:'open',maturity:'mature'}
+        ]}
+      ]},
+      {id:'pkg', num:'3.5', title:'先进封装与Scale-up互连', desc:'单芯片到超节点的物理互联底座，向上支撑3.3超节点、向下承接3.1芯片与3.2 HBM', color:'l3', groups:[
+        {name:'先进封装', modules:[
+          {id:'cowos',name:'CoWoS 2.5D/3D封装',desc:'硅中介层把GPU与HBM集成，AI芯片事实标准；2026年底月产能约12–14万片，CoWoS-L占比升至约75%',license:'closed',maturity:'mature',products:[
+            {name:'台积电CoWoS',type:'closed',desc:'五倍光罩已量产，九倍/十四倍与CoPoS在研；2026年10月报价拟上调10%–20%'},
+            {name:'日月光/Amkor',type:'closed',desc:'OSAT先进封装产能，承接外溢订单'},
+            {name:'长电科技XDFOI',type:'closed',desc:'国产2.5D/3D先进封装方案'}
+          ]},
+          {id:'chiplet',name:'Chiplet芯粒架构',desc:'把大芯片拆成小芯粒再封装，提升良率与异构集成灵活性',license:'mixed',maturity:'growing',products:[
+            {name:'Intel EMIB/Foveros',type:'closed',desc:'嵌入式桥接与3D堆叠封装'},
+            {name:'AMD 3D V-Cache',type:'closed',desc:'缓存芯粒3D堆叠，提升推理可用容量'},
+            {name:'华为Chiplet方案',type:'closed',desc:'多芯粒拼接的昇腾/鲲鹏芯片路线'}
+          ]},
+          {id:'ucie',name:'UCIe开放芯粒互连',desc:'跨厂商芯粒互连标准；3.0版2025年8月发布，速率48/64 GT/s，较2.0的32 GT/s翻倍',license:'open',maturity:'growing',products:[
+            {name:'UCIe 3.0规范',type:'open',desc:'边带延伸至100mm，支持连续传输与固件预下载',url:'https://www.uciexpress.org/specifications',install:'',stars:''},
+            {name:'UALink Chiplet 1.01',type:'open',desc:'把UALink集成进芯粒SoC，兼容UCIe 3.0',url:'https://ualinkconsortium.org/specification/',install:'',stars:''}
+          ]},
+          {id:'copos',name:'面板级封装CoPoS',desc:'以玻璃面板替代圆形晶圆，摊薄大尺寸AI芯片封装成本',license:'closed',maturity:'growing',products:[
+            {name:'台积电CoPoS',type:'closed',desc:'试产线2026年6月完成调试，最早2028–2029规模量产'},
+            {name:'玻璃基板TGV',type:'mixed',desc:'玻璃通孔基板，提升布线密度与尺寸稳定性'}
+          ]}
+        ]},
+        {name:'Scale-up互连', modules:[
+          {id:'nvlink',name:'NVLink/NVSwitch',desc:'英伟达GPU纵向互连；第五代每GPU 1.8TB/s双向、72卡域聚合130TB/s；第六代升至3,000GB/s',license:'closed',maturity:'mature',products:[
+            {name:'NVLink 5（Blackwell）',type:'closed',desc:'单GPU 18条链路、1.8TB/s双向，约为PCIe 5.0的14倍'},
+            {name:'NVLink 6（Vera Rubin）',type:'closed',desc:'每GPU 3,000GB/s，NVL72聚合带宽216TB/s'},
+            {name:'NVLink Fusion',type:'closed',desc:'向第三方开放NVLink IP授权，允许非英伟达CPU/XPU接入'}
+          ]},
+          {id:'ualink',name:'UALink开放加速器互连',desc:'对标NVLink的开放标准；1.0（2025年4月）支持200G/lane、单域1024加速器，2.0于2026年4月发布',license:'open',maturity:'growing',products:[
+            {name:'UALink Consortium',type:'open',desc:'AMD/博通/思科/谷歌/HPE/英特尔/Meta/微软发起，成员超115家',url:'https://ualinkconsortium.org/specification/',install:'',stars:''},
+            {name:'AMD Helios机架',type:'closed',desc:'首个基于UALink式scale-up的整机柜系统'}
+          ]},
+          {id:'ub',name:'灵衢UnifiedBus',desc:'华为自研统一总线，面向超节点scale-up域，支撑CloudMatrix 384与Atlas 950',license:'closed',maturity:'growing',products:[
+            {name:'华为灵衢（UB）',type:'closed',desc:'统一内存语义与高带宽互联，替代机内PCIe域通信'},
+            {name:'Atlas 950 SuperPoD',type:'closed',desc:'液冷超节点，单柜64颗NPU'}
+          ]},
+          {id:'esun',name:'OCP ESUN以太网Scale-up',desc:'用以太网承载scale-up；1.0规范2026年3月发布，4字节ESUN头替代IP/UDP头，支持PFC/CBFC与链路重传',license:'open',maturity:'growing',products:[
+            {name:'OCP ESUN 1.0',type:'open',desc:'无损以太网+紧凑报头，兼容1.6T线速',url:'https://www.opencompute.org/projects/semi-private-workstreams/ethernet-for-scale-up-networking/',install:'',stars:''},
+            {name:'Token Fabric',type:'mixed',desc:'兼容UALink与ESUN双路线的加速器互联方案，英伟达为投资方'}
+          ]}
+        ]},
+        {name:'交付与运营', modules:[
+          {id:'rack',name:'整机柜超节点交付',desc:'供电、液冷、背板与互连一体化交付，把72卡以上scale-up域做成标准产品',license:'mixed',maturity:'growing',products:[
+            {name:'NVIDIA GB200/GB300 NVL72',type:'closed',desc:'单柜72 GPU，一个NVLink域对外表现为单张加速器'},
+            {name:'华为CloudMatrix 384',type:'closed',desc:'384卡超节点，总线级互联+液冷整柜'}
+          ]},
+          {id:'neocloud',name:'Neocloud算力租赁',desc:'第三方GPU/TPU云按功率与年限出租算力；2026年12月Meta拟租Crux AI 375MW、5年期TPU',license:'mixed',maturity:'hot',products:[
+            {name:'Crux AI',type:'closed',desc:'黑石与Alphabet支持，2027年计划出租500MW，贷款额度升至290亿美元'},
+            {name:'CoreWeave/Nebius',type:'mixed',desc:'海外代表性Neocloud，按集群规模签订多年合约'}
+          ]}
         ]}
       ]}
     ]
@@ -1941,7 +1992,8 @@ const OVERVIEW_LAYERS = [
   {num:'L3',name:'硬件与算力',color:'l3',modules:[
     {name:'计算芯片',desc:'通用/加速/专用计算芯片矩阵',techs:['CPU','GPU','NPU/ASIC','FPGA']},
     {name:'存储与内存',desc:'高带宽内存与新型存储互连',techs:['HBM','SSD','CXL','内存池化']},
-    {name:'算力系统',desc:'超节点/集群/液冷/算电协同',techs:['AI超节点','智算集群','液冷','光互连','算电协同']}
+    {name:'算力系统',desc:'超节点/集群/液冷/算电协同',techs:['AI超节点','智算集群','液冷','光互连','算电协同']},
+    {name:'封装与互连',desc:'CoWoS/芯粒封装与NVLink/UALink/ESUN scale-up互联',techs:['CoWoS','UCIe','Chiplet','NVLink','UALink','ESUN']},
   ]},
   {num:'L2',name:'网络与边缘',color:'l2',modules:[
     {name:'通信网络',desc:'移动通信与无线接入演进',techs:['5G/6G','WiFi7','卫星通信','NTN']},
