@@ -555,6 +555,25 @@ const ARCH_DATA = {
             {name:'Gazebo',type:'open',desc:'ROS标准机器人仿真器',url:'https://github.com/gazebosim/gz-sim',install:'',stars:'500+'},
             {name:'MuJoCo',type:'open',desc:'DeepMind物理仿真引擎',url:'https://github.com/google-deepmind/mujoco',install:'pip install mujoco',stars:'7k+'},
             {name:'SAPIEN',type:'open',desc:'具身智能仿真平台',url:'https://github.com/haosulab/SAPIEN',install:'',stars:'500+'}
+          ]},
+          {id:'physicseng',name:'物理引擎与多体动力学',desc:'刚体/柔体/流体求解与接触仿真，为具身智能提供物理真值',license:'open',maturity:'mature',caps:[
+            {n:'刚体动力学',d:'多体运动、接触、摩擦与约束求解'},
+            {n:'多物理场耦合',d:'柔体/FEM/MPM/流体统一求解'},
+            {n:'高保真仿真与合成数据',d:'RTX渲染、物理传感器与合成数据生成'}
+          ],products:[
+            {name:'MuJoCo',type:'open',desc:'DeepMind 维护的接触动力学引擎，Apache 2.0',url:'https://github.com/google-deepmind/mujoco',install:'pip install mujoco',cap:'刚体动力学'},
+            {name:'Bullet',type:'open',desc:'经典开源刚体/软体物理库，机器人与游戏广泛使用',url:'https://github.com/bulletphysics/bullet3',install:'',cap:'刚体动力学'},
+            {name:'Genesis',type:'open',desc:'统一多物理引擎（刚体/FEM/MPM/流体），2024-12 开源，Apache 2.0',url:'https://github.com/Genesis-Embodied-AI/Genesis',install:'pip install genesis-world',cap:'多物理场耦合'},
+            {name:'Isaac Sim',type:'open',desc:'源码 Apache 2.0，基于 Omniverse Kit（另授权）的高保真仿真',url:'https://developer.nvidia.com/isaac/sim',install:'',cap:'高保真仿真与合成数据'}
+          ]},
+          {id:'sim2real',name:'Sim2Real 与域随机化',desc:'仿真策略向真机迁移，用并行环境与域随机化缩小现实差距',license:'open',maturity:'growing',caps:[
+            {n:'并行环境训练',d:'GPU 批量环境与向量化采样'},
+            {n:'域随机化',d:'光照/材质/动力学参数扰动提升鲁棒性'},
+            {n:'真机部署与标定',d:'仿真与实机共用控制接口、参数辨识'}
+          ],products:[
+            {name:'Isaac Lab',type:'open',desc:'BSD-3，GPU 并行 RL/模仿学习框架；3.0 起 Isaac Sim 可选',url:'https://developer.nvidia.com/isaac/lab',install:'',cap:'并行环境训练'},
+            {name:'MuJoCo Playground',type:'open',desc:'Apache 2.0，MJX/Warp 加速的 sim-to-real 环境集，1.0 于 2026 发布',url:'https://github.com/google-deepmind/mujoco_playground',install:'pip install playground',cap:'并行环境训练'},
+            {name:'ros2_control',type:'open',desc:'ROS 2 控制器框架，仿真与实机复用同一硬件接口',url:'https://github.com/ros-controls/ros2_control',install:'',cap:'真机部署与标定'}
           ]}
         ]}
       ]}
@@ -1340,7 +1359,29 @@ const ARCH_DATA = {
             {name:'Authing',type:'mixed',desc:'国产身份云'},
             {name:'Okta',type:'closed',desc:'企业IAM龙头'}
           ]},
-          {id:'zerotrust',name:'零信任架构',desc:'永不信任，始终验证',license:'mixed',maturity:'growing'}
+          {id:'zerotrust',name:'零信任架构',desc:'永不信任，始终验证',license:'mixed',maturity:'growing'},
+          {id:'agentauth',name:'Agent 身份与授权(NHI)',desc:'AI Agent 非人类身份的签发、认证与全生命周期治理',license:'mixed',maturity:'growing',caps:[
+            {n:'Agent 身份签发',d:'为每个 Agent 建立可归属、可赞助的独立身份'},
+            {n:'OAuth 2.1 授权',d:'PKCE、资源指示器与受众校验，防令牌透传'},
+            {n:'工作负载身份',d:'用 SVID 替代静态密钥，短周期轮换'},
+            {n:'生命周期治理',d:'发现、权限收敛、离职与过期回收'}
+          ],products:[
+            {name:'Microsoft Entra Agent ID',type:'mixed',desc:'为 Agent 提供一等身份、蓝图与专用 OAuth 流程；官方 What\'s new 标注已 GA',url:'https://learn.microsoft.com/entra/agent-id/whats-new-agent-id',install:'',cap:'Agent 身份签发'},
+            {name:'Auth0 for AI Agents',type:'closed',desc:'2025-10 GA，Agent 认证、令牌管理与异步审批',url:'https://www.okta.com/blog/product-innovation/launch-week-oktane-edition-september25/',install:'',cap:'OAuth 2.1 授权'},
+            {name:'MCP 授权规范',type:'open',desc:'2025-11-25 版，基于 OAuth 2.1 与 RFC 8707/9728 约束远程 MCP',url:'https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization',install:'',cap:'OAuth 2.1 授权'},
+            {name:'SPIFFE/SPIRE',type:'open',desc:'CNCF 毕业项目，以 SVID 提供工作负载短生命周期身份',url:'https://spiffe.io/',install:'',cap:'工作负载身份'}
+          ]}
+        ]},
+        {name:'授权与策略', modules:[
+          {id:'policyascode',name:'策略即代码与授权引擎',desc:'把 Agent 工具调用与资源访问策略外置为可审计、可验证的策略代码',license:'open',maturity:'growing',caps:[
+            {n:'策略语言',d:'声明式、可形式化分析的授权规则'},
+            {n:'策略决策点',d:'独立于业务代码的统一裁决与审计'},
+            {n:'Agent 工具授权',d:'按主体/工具/资源逐次校验，默认拒绝'}
+          ],products:[
+            {name:'Cedar',type:'open',desc:'AWS 开源、CNCF Sandbox 授权策略语言，经 Lean 形式化验证',url:'https://cedarpolicy.com/',install:'',cap:'策略语言'},
+            {name:'Open Policy Agent',type:'open',desc:'CNCF 毕业项目，Rego 通用策略引擎与决策 API',url:'https://www.openpolicyagent.org/',install:'',cap:'策略决策点'},
+            {name:'Amazon Bedrock AgentCore Policy',type:'closed',desc:'以 Cedar 描述网关工具调用授权，默认拒绝并可审计',url:'https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-core-concepts.html',install:'',cap:'Agent 工具授权'}
+          ]}
         ]}
       ]},
       {id:'industry', num:'9.1', title:'行业应用矩阵', desc:'AI赋能千行百业', color:'l9', groups:[
@@ -2263,7 +2304,8 @@ const OVERVIEW_LAYERS = [
     {name:'前端与交互',desc:'前端框架与可视化组件，快速搭建界面',techs:['React/Vue','可视化','组件库','Web框架']},
     {name:'后端与数据',desc:'后端服务/微服务/Serverless，弹性扩展',techs:['微服务','Serverless','API服务','事件驱动']},
     {name:'集成与自动化',desc:'RPA/低代码/工作流，系统互联互通',techs:['RPA','低代码','API网关','工作流引擎']},
-    {name:'研发效能',desc:'DevOps/CI-CD/可观测，交付全链路',techs:['DevOps','CI/CD','监控告警','自动化测试']}
+    {name:'研发效能',desc:'DevOps/CI-CD/可观测，交付全链路',techs:['DevOps','CI/CD','监控告警','自动化测试']},
+    {name:'身份与安全',desc:'Agent 身份、零信任与策略即代码',techs:['NHI','OAuth 2.1','SPIFFE','Cedar/OPA']}
   ]},
   {num:'L7',name:'AI工程与Harness',color:'l7',modules:[
     {name:'Harness六层',desc:'模型接入-工具-记忆-规划-执行-护栏全链路',techs:['模型接入','工具调用','记忆管理','规划推理','执行编排','安全护栏']},
