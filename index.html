@@ -1255,6 +1255,15 @@ const ARCH_DATA = {
           {id:'n8n',name:'n8n',desc:'开源工作流自动化',license:'open',maturity:'hot',products:[
             {name:'n8n',type:'open',desc:'公平代码工作流自动化',url:'https://github.com/n8n-io/n8n',install:'npm install n8n -g',stars:'60k+'}
           ]}
+        ]},
+        {name:'Agent运行时与基础设施', modules:[
+          {id:'agentsandbox',name:'Agent沙箱与代码执行',desc:'microVM/内核级隔离，给不可信Agent代码划边界',license:'mixed',maturity:'hot',products:[
+            {name:'E2B',type:'open',desc:'Firecracker microVM，运行时Apache-2.0，可自托管',url:'https://github.com/e2b-dev/E2B'},
+            {name:'NVIDIA OpenShell',type:'open',desc:'CNCF项目，Apache-2.0，策略在Agent进程外强制执行',url:'https://www.nvidia.com/en-gb/ai/openshell/'},
+            {name:'gVisor',type:'open',desc:'Google用户态内核，拦截系统调用',url:'https://github.com/google/gvisor'},
+            {name:'Firecracker',type:'open',desc:'AWS microVM，Lambda同源隔离技术',url:'https://github.com/firecracker-microvm/firecracker'},
+            {name:'Modal',type:'closed',desc:'托管沙箱，默认gVisor隔离'}
+          ]}
         ]}
       ]},
       {id:'protocol', num:'7.3', title:'标准协议', desc:'Agent互联与工具连接标准', color:'l7', groups:[
@@ -1429,7 +1438,13 @@ const ARCH_DATA = {
           {id:'bciux',name:'脑机接口交互',desc:'意念控制',license:'mixed',maturity:'emerging'},
           {id:'xr',name:'AR/VR/MR空间交互',desc:'空间计算与沉浸式',license:'mixed',maturity:'growing'},
           {id:'hapticux',name:'触觉反馈',desc:'力反馈与触觉渲染',license:'mixed',maturity:'emerging'},
-          {id:'multimodal',name:'多模态融合交互',desc:'语音+视觉+手势融合',license:'mixed',maturity:'hot'}
+          {id:'multimodal',name:'多模态融合交互',desc:'语音+视觉+手势融合',license:'mixed',maturity:'hot'},
+          {id:'guiagent',name:'GUI Agent（计算机使用智能体）',desc:'看屏幕、点鼠标、敲键盘，直接操作桌面与浏览器',license:'mixed',maturity:'hot',products:[
+            {name:'UI-TARS',type:'open',desc:'字节Seed原生GUI智能体，Apache-2.0；UI-TARS-2 OSWorld 47.5',url:'https://github.com/bytedance/UI-TARS'},
+            {name:'Browser Use',type:'open',desc:'MIT浏览器智能体框架，GitHub约12万星',url:'https://github.com/browser-use/browser-use',stars:'120k+'},
+            {name:'Stagehand',type:'open',desc:'Browserbase出品，act/observe/extract三原语，MIT',url:'https://github.com/browserbase/stagehand',stars:'26k+'},
+            {name:'Computer Use',type:'closed',desc:'Anthropic屏幕感知与鼠标键盘操作能力'}
+          ]}
         ]},
         {name:'数字人', modules:[
           {id:'digitalhuman',name:'数字人/虚拟人',desc:'2D/3D数字人/虚拟主播/数字员工',license:'mixed',maturity:'growing',products:[
@@ -2304,7 +2319,8 @@ const OVERVIEW_LAYERS = [
     {name:'沉浸式体验',desc:'AR/VR/MR空间计算，虚实融合呈现',techs:['AR','VR','MR','空间计算']},
     {name:'数字人',desc:'虚拟形象与数字分身，实时表情驱动',techs:['数字人','虚拟形象','表情驱动','TTS对口型']},
     {name:'脑机接口',desc:'非侵入EEG意图解码，前沿交互方向',techs:['EEG','BCI','意图解码','神经接口']},
-    {name:'多模态融合',desc:'视觉/语音/手势多输入协同与情境感知',techs:['多模态输入','情境感知','融合交互','眼动追踪']}
+    {name:'多模态融合',desc:'视觉/语音/手势多输入协同与情境感知',techs:['多模态输入','情境感知','融合交互','眼动追踪']},
+    {name:'GUI Agent',desc:'看屏点击的计算机使用智能体，跨桌面与浏览器',techs:['UI-TARS','Browser Use','Computer Use','屏幕定位']}
   ]},
   {num:'L9',name:'业务应用层',color:'l9',modules:[
     {name:'行业纵深',desc:'医疗/制造/能源/金融/教育/农业场景落地',techs:['智慧医疗','智能制造','智慧能源','智慧金融','智慧教育']},
@@ -2322,6 +2338,7 @@ const OVERVIEW_LAYERS = [
   {num:'L7',name:'AI工程与Harness',color:'l7',modules:[
     {name:'Harness六层',desc:'模型接入-工具-记忆-规划-执行-护栏全链路',techs:['模型接入','工具调用','记忆管理','规划推理','执行编排','安全护栏']},
     {name:'Agent框架',desc:'通用智能体开发框架与编排运行时',techs:['LangChain','CrewAI','AutoGen','Swarm']},
+    {name:'Agent运行时',desc:'沙箱隔离与代码执行，给智能体划安全边界',techs:['microVM','gVisor','Firecracker','OpenShell']},
     {name:'协议标准',desc:'智能体互联互通协议与工具生态',techs:['MCP','A2A','Function Calling','工具协议']},
     {name:'模型工程',desc:'MLOps/提示工程/评测/可观测',techs:['MLOps','Prompt工程','模型评测','LLM可观测']}
   ]},
