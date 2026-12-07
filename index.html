@@ -1134,6 +1134,24 @@ const ARCH_DATA = {
             {name:'Ollama',type:'open',desc:'本地大模型一键运行',url:'https://github.com/ollama/ollama',install:'curl install.ollama.com',stars:'90k+'},
             {name:'LMDeploy',type:'open',desc:'国产推理引擎',url:'https://github.com/InternLM/lmdeploy',install:'pip install lmdeploy',stars:'5k+'}
           ]}
+        ]},
+        {name:'分布式解耦推理', modules:[
+          {id:'pddisagg',name:'PD 分离（Prefill/Decode 解耦）',desc:'Prefill 与 Decode 分置节点独立扩缩，依赖 L2.2 的 KV 传输',license:'open',maturity:'hot',products:[
+            {name:'SGLang PD Disaggregation',type:'open',desc:'Mooncake/NIXL 双传输后端，支持异构 TP 暂存缓冲',url:'https://docs.sglang.io/docs/advanced_features/pd_disaggregation',install:'',stars:'',cap:'KV 跨节点传输'},
+            {name:'Mooncake',type:'open',desc:'Moonshot 开源 KV 传输引擎，PD 分离下 ITL 约降 30%',url:'https://github.com/kvcache-ai/Mooncake',install:'',stars:'',cap:'KV 跨节点传输'},
+            {name:'NVIDIA Dynamo',type:'open',desc:'Apache 2.0 分布式推理框架，引擎无关、KV 感知路由',url:'https://github.com/ai-dynamo/dynamo',install:'',stars:'',cap:'Prefill/Decode 分池'}
+          ]},
+          {id:'ep',name:'专家并行（EP / Wide EP）',desc:'MoE 专家分片跨节点，All-to-All 依赖 L3.5 的 Scale-up 域',license:'open',maturity:'hot',products:[
+            {name:'DeepEP',type:'open',desc:'DeepSeek 开源 EP 通信库，FP8 dispatch 与纯 RDMA 低延迟内核',url:'https://github.com/deepseek-ai/DeepEP',install:'',stars:'',cap:'All-to-All 调度'},
+            {name:'SGLang Elastic EP',type:'open',desc:'Mooncake 后端替代 NCCL all-to-all，适配 PD 分离',url:'https://docs.sglang.io/docs/advanced_features/pd_disaggregation',install:'',stars:'',cap:'专家分片'},
+            {name:'Dynamo 大规模 EP',type:'open',desc:'分离式服务叠加大规模专家并行，DeepSeek V3 约 7× 吞吐/GPU',url:'https://docs.nvidia.com/dynamo/v1.3.0/getting-started/introduction',install:'',stars:'',cap:'通信计算重叠'}
+          ]},
+          {id:'kvtier',name:'KV Cache 分层（以存代算）',desc:'KV 由 HBM 下沉 CPU/SSD，前缀复用降 TTFT，依赖 L3.2 存储',license:'open',maturity:'hot',products:[
+            {name:'LMCache',type:'open',desc:'跨引擎 KV 缓存层，与 vLLM 组合最高 15× 吞吐',url:'https://github.com/LMCache/LMCache',install:'pip install lmcache',stars:'',cap:'分级卸载'},
+            {name:'vLLM KV Offload',type:'open',desc:'v0.22 起原生多级卸载，CPU 主层 + 文件/对象存储二级',url:'https://docs.vllm.ai/en/latest/examples/disaggregated/lmcache/',install:'',stars:'',cap:'分级卸载'},
+            {name:'Mooncake Store',type:'open',desc:'KVCache 分布式存储与传输一体',url:'https://github.com/kvcache-ai/Mooncake',install:'',stars:'',cap:'缓存共享'},
+            {name:'3FS',type:'open',desc:'DeepSeek 开源并行文件系统，支撑 KVCache 与训练数据高吞吐',url:'https://github.com/deepseek-ai/3FS',install:'',stars:'',cap:'缓存共享'}
+          ]}
         ]}
       ]},
       {id:'rag', num:'6.4', title:'RAG检索增强生成', desc:'Naive→Advanced→Modular→Agentic四代演进，外部知识注入解决幻觉', color:'l6', groups:[
@@ -1180,6 +1198,24 @@ const ARCH_DATA = {
           ]},
           {id:'interp',name:'可解释性',desc:'模型内部机制理解',license:'open',maturity:'emerging',products:[
             {name:'TransformerLens',type:'open',desc:'Transformer可解释性库',url:'https://github.com/neelnanda-io/TransformerLens',install:'',stars:'2k+'}
+          ]}
+        ]},
+        {name:'Agent 与内容安全', modules:[
+          {id:'injection',name:'提示注入防御（含间接注入）',desc:'区分指令与数据、工具调用前做能力校验，依赖 L8.2 授权',license:'mixed',maturity:'hot',products:[
+            {name:'CaMeL',type:'open',desc:'Google 研究原型，双 LLM + 能力追踪，AgentDojo 77% 任务可证明安全',url:'https://github.com/google-research/camel-prompt-injection',install:'',stars:'',cap:'能力追踪'},
+            {name:'Microsoft Prompt Shields',type:'closed',desc:'检测用户提示攻击与文档攻击，可在工具返回处扫描',url:'https://learn.microsoft.com/azure/ai-services/content-safety/concepts/jailbreak-detection',install:'',stars:'',cap:'间接注入'},
+            {name:'Llama Guard / ShieldGemma',type:'open',desc:'开源护栏模型，输入输出双向安全分类',url:'https://huggingface.co/meta-llama/Llama-Guard-3-8B',install:'',stars:'',cap:'直接注入'},
+            {name:'AgentDojo',type:'open',desc:'动态注入评测，97 任务/629 攻击用例，最强 agent 攻击成功率仍近 25%',url:'https://github.com/ethz-spylab/agentdojo',install:'pip install agentdojo',stars:'',cap:'间接注入'}
+          ]},
+          {id:'watermark',name:'内容水印与溯源',desc:'不可见水印 + C2PA 元数据，履行生成内容标注义务',license:'mixed',maturity:'growing',products:[
+            {name:'Google SynthID',type:'closed',desc:'跨图像/音频/视频/文本的不可见水印，累计标注超 1800 亿条',url:'https://blog.google/innovation-and-ai/models-and-research/google-deepmind/synthid-time-best-inventions/',install:'',stars:'',cap:'不可见水印'},
+            {name:'C2PA Content Credentials',type:'open',desc:'开放标准，记录内容来源与编辑链路，OpenAI/Adobe/微软共建',url:'https://c2pa.org/',install:'',stars:'',cap:'C2PA 元数据'},
+            {name:'OpenAI 内容溯源',type:'closed',desc:'图像同时附 C2PA 与 SynthID，欧盟文本另加 textGrain 水印',url:'https://help.openai.com/',install:'',stars:'',cap:'检测验证'}
+          ]},
+          {id:'modelsupply',name:'模型与权重供应链安全',desc:'权重反序列化后门扫描与模型签名，依赖 L7.4 注册中心',license:'open',maturity:'growing',products:[
+            {name:'ModelScan',type:'open',desc:'扫描 pickle 等权重文件中的恶意代码',url:'https://github.com/protectai/modelscan',install:'pip install modelscan',stars:'',cap:'权重扫描'},
+            {name:'safetensors',type:'open',desc:'零反序列化执行的安全权重格式，HF 默认',url:'https://github.com/huggingface/safetensors',install:'pip install safetensors',stars:'',cap:'权重扫描'},
+            {name:'Sigstore',type:'open',desc:'无密钥制品签名，可用于模型权重来源校验',url:'https://github.com/sigstore/sigstore',install:'',stars:'',cap:'模型签名'}
           ]}
         ]}
       ]}
@@ -1738,6 +1774,30 @@ const DETAIL_ENRICH = {
   'appsec:aiglue': {
     c: [['算法透明','可解释与披露'],['偏见检测','公平性度量'],['内容溯源','水印与来源凭证']],
     p: [['NIST AI RMF','open','AI风险管理框架','https://www.nist.gov/itl/ai-risk-management-framework','算法透明'],['ISO/IEC 42001','open','AI管理体系标准','https://www.iso.org/standard/42001','算法透明'],['IBM AI Fairness 360','open','偏见检测工具包','https://github.com/Trusted-AI/AIF360','偏见检测'],['C2PA','open','内容来源与真实性标准','https://c2pa.org','内容溯源']]
+  },
+  'aimodel:pddisagg': {
+    c: [['Prefill/Decode 分池','按计算密集与显存带宽密集分别配卡'],['KV 跨节点传输','RDMA 经 Mooncake/NIXL 搬运 KV 块'],['PD 路由','按负载与缓存命中把请求派到对应池']],
+    p: [['SGLang PD Disaggregation','open','双传输后端，异构 TP 用暂存缓冲，高并发 2–5× 吞吐','https://docs.sglang.io/docs/advanced_features/pd_disaggregation','KV 跨节点传输'],['Mooncake','open','Moonshot 开源传输引擎，PD 下 ITL 约降 30%','https://github.com/kvcache-ai/Mooncake','KV 跨节点传输'],['NVIDIA Dynamo','open','Apache 2.0，引擎无关，分离式服务 + KV 感知路由','https://github.com/ai-dynamo/dynamo','Prefill/Decode 分池'],['llm-d','open','Kubernetes 原生分布式推理编排（版本待核实）','https://github.com/llm-d/llm-d','PD 路由']]
+  },
+  'aimodel:ep': {
+    c: [['专家分片','专家权重按 rank 切分到不同 GPU'],['All-to-All 调度','token 按路由结果分发到专家所在卡'],['通信计算重叠','低延迟内核不占 SM，与计算流水并行']],
+    p: [['DeepEP','open','DeepSeek 开源，FP8 dispatch、NVLink+RDMA 分层转发','https://github.com/deepseek-ai/DeepEP','All-to-All 调度'],['SGLang Elastic EP','open','Mooncake 后端替代 NCCL all-to-all，适配 PD 分离','https://docs.sglang.io/docs/advanced_features/pd_disaggregation','专家分片'],['Dynamo 大规模 EP','open','分离式服务叠加 EP，DeepSeek V3 约 7× 吞吐/GPU','https://docs.nvidia.com/dynamo/v1.3.0/getting-started/introduction','通信计算重叠']]
+  },
+  'aimodel:kvtier': {
+    c: [['前缀缓存','相同前缀复用 KV，跳过重复 Prefill'],['分级卸载','HBM→CPU DRAM→NVMe/对象存储逐级下沉'],['缓存共享','跨实例、跨节点共享 KV 页']],
+    p: [['LMCache','open','跨引擎 KV 层，与 vLLM 组合最高 15× 吞吐','https://github.com/LMCache/LMCache','分级卸载'],['vLLM KV Offload','open','v0.22 起原生多级卸载，CPU 主层 + 文件/对象存储二级','https://docs.vllm.ai/en/latest/examples/disaggregated/lmcache/','分级卸载'],['Mooncake Store','open','KVCache 分布式存储与传输一体','https://github.com/kvcache-ai/Mooncake','缓存共享'],['3FS','open','DeepSeek 开源并行文件系统，面向 KVCache 与训练数据','https://github.com/deepseek-ai/3FS','缓存共享']]
+  },
+  'aimodel:injection': {
+    c: [['直接注入','用户提示试图绕过系统指令'],['间接注入','网页/文档/工具返回中藏匿指令'],['能力追踪','用数据流标签约束工具参数与去向']],
+    p: [['CaMeL','open','特权规划 + 隔离解析 + 能力追踪，AgentDojo 77% 任务可证明安全','https://github.com/google-research/camel-prompt-injection','能力追踪'],['Microsoft Prompt Shields','closed','检测用户提示攻击与文档攻击，可在工具返回处扫描','https://learn.microsoft.com/azure/ai-services/content-safety/concepts/jailbreak-detection','间接注入'],['Llama Guard / ShieldGemma','open','开源护栏模型，输入输出双向分类','https://huggingface.co/meta-llama/Llama-Guard-3-8B','直接注入'],['AgentDojo','open','97 任务 / 629 攻击用例，最强 agent 攻击成功率仍近 25%','https://github.com/ethz-spylab/agentdojo','间接注入']]
+  },
+  'aimodel:watermark': {
+    c: [['不可见水印','生成时嵌入，人眼不可察、可机器检测'],['C2PA 元数据','记录来源、工具与编辑链路'],['检测验证','搜索/浏览器侧识别 AI 生成内容']],
+    p: [['Google SynthID','closed','图像/音频/视频/文本全覆盖，累计标注超 1800 亿条','https://blog.google/innovation-and-ai/models-and-research/google-deepmind/synthid-time-best-inventions/','不可见水印'],['C2PA Content Credentials','open','开放标准，OpenAI/Adobe/微软共建治理','https://c2pa.org/','C2PA 元数据'],['OpenAI 内容溯源','closed','图像同时附 C2PA 与 SynthID，欧盟文本另加 textGrain','https://help.openai.com/','检测验证']]
+  },
+  'aimodel:modelsupply': {
+    c: [['权重扫描','检测 pickle 等格式的恶意反序列化'],['模型签名','哈希与签名校验权重来源'],['许可证合规','权重与训练数据授权审查']],
+    p: [['ModelScan','open','扫描模型文件中的不安全代码与后门','https://github.com/protectai/modelscan','权重扫描'],['safetensors','open','零反序列化执行的安全权重格式','https://github.com/huggingface/safetensors','权重扫描'],['Sigstore','open','无密钥制品签名，可用于权重来源校验','https://github.com/sigstore/sigstore','模型签名']]
   },
 };
 const DAILY_NEWS = [
@@ -2358,7 +2418,9 @@ const OVERVIEW_LAYERS = [
     {name:'基础大模型',desc:'文本/多模态/世界模型/具身VLA',techs:['LLM','VLM','世界模型','VLA']},
     {name:'关键能力',desc:'RAG/长上下文/推理增强',techs:['RAG','长上下文','推理时计算','工具增强']},
     {name:'训练方法',desc:'预训练/微调/对齐/规模化架构',techs:['预训练','SFT','RLHF/DPO','MoE','蒸馏']},
-    {name:'推理优化',desc:'量化/缓存/端云一体，降本增效',techs:['量化','KV Cache','投机采样','端云一体']}
+    {name:'推理优化',desc:'量化/缓存/端云一体，降本增效',techs:['量化','KV Cache','投机采样','端云一体']},
+    {name:'分布式解耦推理',desc:'PD 分离 / 专家并行 / KV 分层，集群级吞吐',techs:['PD 分离','Wide EP','KV 分层','以存代算']},
+    {name:'安全与溯源',desc:'护栏/红队/注入防御/水印溯源',techs:['Guardrails','Prompt Injection','C2PA','SynthID']}
   ]},
   {num:'L5',name:'数据架构',color:'l5',modules:[
     {name:'数据采集',desc:'结构化/非结构化/流式数据接入',techs:['CDC','爬虫','流式采集','埋点']},
