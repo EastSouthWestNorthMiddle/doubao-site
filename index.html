@@ -619,11 +619,15 @@ const ARCH_DATA = {
             {name:'UCX',type:'open',desc:'开源统一通信X框架，支持IB/RoCE',url:'https://github.com/openucx/ucx',install:'',stars:'1k+'}
           ]},
           {id:'roce',name:'RoCE/RDMA over Ethernet',desc:'以太网上的RDMA，成本更低',license:'mixed',maturity:'growing'},
-          {id:'nvlink',name:'NVLink/NVSwitch',desc:'NVIDIA GPU间高速互联，900GB/s',license:'closed',maturity:'mature'},
+          {id:'nvlink',name:'NVLink 4/5/6',desc:'GPU Scale-up 专用互连：900GB/s→1.8TB/s→3.6TB/s，NVL72 域 260TB/s',license:'closed',maturity:'hot',products:[
+            {name:'NVLink 6 Switch',type:'closed',desc:'Vera Rubin 平台，单 GPU 3.6TB/s 双向、36 链路，NVL72 聚合 260TB/s',url:'https://www.nvidia.com/en-gb/data-center/nvlink/'},
+            {name:'NVLink Fusion',type:'closed',desc:'允许第三方 XPU/CPU 接入 NVIDIA Scale-up 域'},
+            {name:'NVLink-C2C',type:'closed',desc:'Vera CPU 与 GPU 间 1.8TB/s 缓存一致互连'}
+          ]},
           {id:'pcie',name:'PCIe 6.0/CXL',desc:'设备互联与内存池化标准',license:'open',maturity:'growing',products:[
             {name:'CXL',type:'open',desc:'Compute Express Link，内存池化标准',url:'https://www.computeexpresslink.org/',install:'',stars:''}
           ]},
-          {id:'ultraeth',name:'Ultra Ethernet',desc:'AI集群专用以太网标准',license:'open',maturity:'emerging'}
+          {id:'ultraeth',name:'Ultra Ethernet（UEC）',desc:'面向 AI/HPC 的以太网传输栈，1.0 规范 2025-06-11 发布',license:'open',maturity:'growing'}
         ]},
         {name:'骨干与交换', modules:[
           {id:'fiber',name:'光纤/OTN',desc:'骨干传输，400G/800G光模块',license:'closed',maturity:'mature'},
@@ -632,6 +636,11 @@ const ARCH_DATA = {
             {name:'ONOS',type:'open',desc:'开源运营商级SDN控制器',url:'https://github.com/opennetworkinglab/onos',install:'',stars:'1.5k+'}
           ]},
           {id:'switch',name:'交换机/路由器',desc:'网络硬件设备',license:'closed',maturity:'mature'}
+        ]},
+        {name:'Scale-up 与光互连', modules:[
+          {id:'ualink',name:'UALink 200G 加速器互连',desc:'开放 Scale-up 标准，单 Pod 最多 1024 个加速器',license:'open',maturity:'growing'},
+          {id:'cpo',name:'CPO 共封装光学',desc:'硅光引擎与交换 ASIC 同封装，替代可插拔光模块',license:'mixed',maturity:'hot'},
+          {id:'ocs',name:'OCS 光路交换',desc:'全光电路交换，按训练阶段动态重构集群拓扑',license:'mixed',maturity:'growing'}
         ]}
       ]},
       {id:'edge', num:'2.3', title:'边缘计算与MEC', desc:'算力下沉，低延迟处理', color:'l2', groups:[
@@ -715,9 +724,9 @@ const ARCH_DATA = {
       ]},
       {id:'storage', num:'3.2', title:'存储层次', desc:'从寄存器到冷存储的完整层次', color:'l3', groups:[
         {name:'内存与高速存储', modules:[
-          {id:'hbm',name:'HBM3e/HBM4',desc:'高带宽内存，AI芯片必备',license:'closed',maturity:'mature'},
+          {id:'hbm',name:'HBM4/HBM4E',desc:'12 层 36GB、单堆叠 >2.8TB/s；HBM4E 16Gbps / 48GB 已送样',license:'closed',maturity:'hot'},
           {id:'ddr',name:'DDR5',desc:'通用系统内存',license:'closed',maturity:'mature'},
-          {id:'cxlmem',name:'CXL内存池化',desc:'内存解耦与共享，提升利用率',license:'open',maturity:'growing'},
+          {id:'cxlmem',name:'CXL 内存池化',desc:'CXL 4.0（2025-11）：128GT/s，Bundled Port 双向最高约 1.5TB/s',license:'open',maturity:'growing'},
           {id:'ssd',name:'NVMe SSD',desc:'高性能固态存储，AI训练数据加载',license:'mixed',maturity:'mature',products:[
             {name:'SPDK',type:'open',desc:'Intel开源NVMe存储性能工具包',url:'https://github.com/spdk/spdk',install:'',stars:'3k+'}
           ]}
@@ -730,6 +739,10 @@ const ARCH_DATA = {
             {name:'AWS S3/阿里云OSS',type:'closed',desc:'公有云对象存储'}
           ]},
           {id:'tape',name:'磁带库',desc:'极冷数据归档，最低成本',license:'closed',maturity:'mature'}
+        ]},
+        {name:'内存墙突破', modules:[
+          {id:'pim',name:'近存计算 PIM',desc:'在 DRAM bank 内完成计算，绕开处理器与内存间的数据搬运',license:'mixed',maturity:'growing'},
+          {id:'hbf',name:'HBF 高带宽闪存',desc:'NAND 按 HBM 方式堆叠，容量 8–16×、带宽接近 HBM',license:'mixed',maturity:'emerging'}
         ]}
       ]},
       {id:'cluster', num:'3.3', title:'算力集群与超节点', desc:'从单机到万卡集群', color:'l3', groups:[
@@ -1596,8 +1609,8 @@ const DETAIL_ENRICH = {
     p: [['libcoap','open','C语言CoAP实现','https://github.com/obgm/libcoap','受限设备传输'],['Eclipse Californium','open','Java CoAP框架','https://github.com/eclipse-californium/californium','观察者模式'],['Eclipse Leshan','open','开源LwM2M服务端','https://github.com/eclipse-leshan/leshan','LwM2M']]
   },
   'hardware:hbm': {
-    c: [['HBM3E','8-12层堆叠高带宽'],['HBM4','2048位接口更宽总线'],['堆叠封装','TSV与先进封装']],
-    p: [['SK hynix HBM4','closed','12层堆叠，2026年量产','','HBM4'],['Samsung HBM4','closed','逻辑基底die方案','','HBM4'],['Micron HBM3E','closed','高能效HBM3E','','HBM3E'],['JEDEC HBM4标准','open','JESD270-4接口规范','https://www.jedec.org','堆叠封装']]
+    c: [['2048-bit 接口','I/O 位宽较 HBM3E 翻倍，单引脚 8–11Gbps'],['逻辑基底 Die','Base die 改用先进逻辑工艺（SK hynix 台积电 12nm、三星 4nm）'],['16 层堆叠','HBM4E 单引脚 16Gbps、48GB，2026-06 送样']],
+    p: [['SK hynix HBM4','closed','12 层 36GB，单堆叠 >2.8TB/s，能效较 HBM3E 提升 40%+','https://product.skhynix.com/products/dram/hbm.go','2048-bit 接口'],['SK hynix HBM4E','closed','12 层 48GB、16Gbps，热阻降 17%，2026-06 向客户送样','https://news.skhynix.com.cn/12-layer-hbm4e-sample/','16 层堆叠'],['Samsung HBM4','closed','自研 4nm base die，2026 GTC 确认量产（容量规格待核实）','','逻辑基底 Die'],['Micron HBM4','closed','12 层 36GB，带宽为 HBM3E 的 2.3 倍，能效提升 20%+','','2048-bit 接口'],['NVIDIA Vera Rubin','closed','单包 8 堆叠 HBM4 = 288GB、22TB/s','https://machineherald.io/article/2026-03/22-hbm4-enters-mass-production-as-all-three-memory-giants-race-to-supply-nvidias-vera-rubin/','2048-bit 接口'],['JEDEC HBM4 标准','open','JESD270-4 接口规范','https://www.jedec.org','逻辑基底 Die']]
   },
   'hardware:ddr': {
     c: [['DDR5','服务器与PC主内存'],['LPDDR5X','移动端低功耗'],['MRDIMM','多路复用高带宽模组']],
@@ -1798,6 +1811,26 @@ const DETAIL_ENRICH = {
   'aimodel:modelsupply': {
     c: [['权重扫描','检测 pickle 等格式的恶意反序列化'],['模型签名','哈希与签名校验权重来源'],['许可证合规','权重与训练数据授权审查']],
     p: [['ModelScan','open','扫描模型文件中的不安全代码与后门','https://github.com/protectai/modelscan','权重扫描'],['safetensors','open','零反序列化执行的安全权重格式','https://github.com/huggingface/safetensors','权重扫描'],['Sigstore','open','无密钥制品签名，可用于权重来源校验','https://github.com/sigstore/sigstore','模型签名']]
+  },
+  'network:ualink': {
+    c: [['内存语义 Scale-up','加速器间 load/store 与原子操作，Pod 内统一访存'],['200G/Lane PHY','复用以太网 200GBASE-KR1/CR1 PHY，四 Lane 组成 800Gbps Station'],['多厂商互操作','交换机按端口路由，避免按加速器厂商划分网络孤岛']],
+    p: [['UALink 200G 1.0 规范','open','2025-04-08 批准：单 Pod 最多 1024 加速器、200GT/s per lane、x4 链路 800Gb/s、线缆 <4m 往返 <1μs','https://ualinkconsortium.org/wp-content/uploads/2025/04/UALink-1.0-Specification-PR_FINAL.pdf','内存语义 Scale-up'],['UALink Consortium','open','85+ 成员，含 AMD、Apple、Broadcom、Cisco、Google、Intel、Meta、Microsoft','https://ualinkconsortium.org/','多厂商互操作'],['Astera Labs','closed','UALink 交换与 retimer 供应商（具体型号待核实）','','200G/Lane PHY']]
+  },
+  'network:cpo': {
+    c: [['光电共封装','光引擎贴近交换 ASIC，电通道由厘米级缩至毫米级'],['200G SerDes','硅光引擎基于 200G/lane SerDes'],['高密液冷交换','单机 144×800G 或 512×800G 端口，需液冷散热']],
+    p: [['NVIDIA Quantum-X Photonics','closed','Q3450-LD：144 端口 800G InfiniBand、115Tb/s，CPO 液冷，2025 H2 上市','https://www.nvidia.com/en-gb/networking/products/silicon-photonics/','光电共封装'],['NVIDIA Spectrum-X Photonics','closed','MCM 架构，102.4T 与 409.6T 两档，2026 H2 量产并已向选定伙伴出货','https://www.nvidia.com/en-gb/networking/products/silicon-photonics/','200G SerDes'],['Broadcom Bailly','closed','CPO 以太网交换机，2026 年进入量产（出货规模待核实）','','高密液冷交换'],['TSMC COUPE','closed','硅光共封装平台，为 NVIDIA CPO 交换机集成光引擎','','光电共封装']]
+  },
+  'network:ocs': {
+    c: [['3D MEMS 光开关','微镜矩阵偏转光路，插损约 2dB、与速率无关'],['拓扑动态重构','按训练/推理阶段重配 Pod 间连接'],['开放管理接口','gNMI/gNOI/OpenConfig 定义 OCS 控制面']],
+    p: [['Google Apollo / Palomar','closed','自研 3D MEMS OCS，用于 Jupiter 与 TPU 集群；Google 公布约 30% capex、41% 网络功耗下降','https://www.opencompute.org/index.php/blog/the-open-compute-project-announces-new-optical-circuit-switching-ocs-project','3D MEMS 光开关'],['OCP OCS 子项目','open','2025-07 成立，Google 主导，推进 OCS 开放标准与互操作','https://www.opencompute.org/index.php/blog/the-open-compute-project-announces-new-optical-circuit-switching-ocs-project','开放管理接口'],['Lumentum','closed','OCS 商用供应商（据行业报道为主要的 merchant 供应商，型号待核实）','','拓扑动态重构'],['iPronics','closed','硅光可编程光路交换，OCP OCS 成员','','拓扑动态重构']]
+  },
+  'hardware:pim': {
+    c: [['HBM-PIM','在 HBM 伪通道内嵌 PIM 单元，减少权重搬运'],['LPDDR5X-PIM','每个 bank 集成 PU，有效带宽最高 8×'],['GDDR6-AiM','SK hynix 存内加速方案，面向 LLM 推理']],
+    p: [['Samsung HBM-PIM（Aquabolt-XL）','closed','HBM2 堆叠内置 PIM 单元；公开评测单伪通道 GEMM 约 14.9 GFLOP/s','https://arxiv.org/pdf/2604.27808','HBM-PIM'],['Samsung LPDDR5X-PIM','closed','OCP 2026 展示：Llama 3.1 8B 的 TPS 最高 3×、执行时间降 2.2×','https://semiconductor.samsung.com/events/ocp-2026/','LPDDR5X-PIM'],['SK hynix AiMX','closed','GDDR6-AiM 加速卡原型，2026 AI Infra Summit 实机演示 LLM 服务','https://news.skhynix.com/en/ai-infra-summit-2026/','GDDR6-AiM'],['UPMEM PIM-DIMM','closed','DDR4 存内处理 DIMM，代际与量产状态待核实','','HBM-PIM']]
+  },
+  'hardware:hbf': {
+    c: [['TSV 堆叠 NAND','8/16 层 NAND die 堆叠，CBA 晶圆键合'],['UCIe 接口','首版标准采用 UCIe，可挂接多厂商 XPU'],['KV/权重下沉','以低成本容量承载长上下文 KV Cache 与模型权重']],
+    p: [['Sandisk HBF','closed','BiCS 8/9 + CBA；目标带宽接近 HBM、容量为 HBM 的 8–16×，2026 H2 首样','https://www.sandisk.com/en-ap/company/newsroom/press-releases/2025/2025-08-06-sandisk-to-collaborate-with-sk-hynix-to-drive-standardization-of-high-bandwidth-flash-memory-technology','TSV 堆叠 NAND'],['SK hynix HBF','closed','与 Sandisk 共建标准；2026-08 公布首版规范，单堆叠最高 512GB、0.4–3.0TB/s（据二手汇总，官方原文待核实）','https://news.skhynix.com/en/ai-infra-summit-2026/','UCIe 接口'],['Kioxia','closed','NAND 与 CBA 工艺供应商，参与 HBF 生态','','TSV 堆叠 NAND']]
   },
 };
 const DAILY_NEWS = [
@@ -2448,12 +2481,14 @@ const OVERVIEW_LAYERS = [
   {num:'L3',name:'硬件与算力',color:'l3',modules:[
     {name:'计算芯片',desc:'通用/加速/专用计算芯片矩阵',techs:['CPU','GPU','NPU/ASIC','FPGA']},
     {name:'存储与内存',desc:'高带宽内存与新型存储互连',techs:['HBM','SSD','CXL','内存池化']},
+    {name:'内存墙突破',desc:'HBM4 / HBF / PIM 从带宽与容量两端破墙',techs:['HBM4E','HBF','PIM','CXL 4.0']},
     {name:'算力系统',desc:'超节点/集群/液冷/算电协同',techs:['AI超节点','智算集群','液冷','光互连','算电协同']},
     {name:'封装与互连',desc:'CoWoS/芯粒封装与NVLink/UALink/ESUN scale-up互联',techs:['CoWoS','UCIe','Chiplet','NVLink','UALink','ESUN']},
   ]},
   {num:'L2',name:'网络与边缘',color:'l2',modules:[
     {name:'通信网络',desc:'移动通信与无线接入演进',techs:['5G/6G','WiFi7','卫星通信','NTN']},
-    {name:'数据中心网络',desc:'高性能无损网络与智能网卡',techs:['InfiniBand','RoCE','DPU','无损网络']},
+    {name:'数据中心网络',desc:'高性能无损网络与智能网卡',techs:['InfiniBand','RoCE','DPU','无损网络','CPO']},
+    {name:'Scale-up 与光互连',desc:'UALink / CPO / OCS 重构 AI 集群互连',techs:['UALink','CPO','OCS','1.6T']},
     {name:'边缘计算',desc:'边缘推理/云边协同/算力下沉',techs:['边缘计算','MEC','云边协同','边缘推理']}
   ]},
   {num:'L1',name:'物理感知与执行',color:'l1',modules:[
