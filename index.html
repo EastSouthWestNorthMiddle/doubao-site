@@ -1315,17 +1315,69 @@ const ARCH_DATA = {
           ]}
         ]}
       ]},
-      {id:'protocol', num:'7.3', title:'标准协议', desc:'Agent互联与工具连接标准', color:'l7', groups:[
-        {name:'核心协议', modules:[
-          {id:'mcp',name:'MCP协议',desc:'Model Context Protocol，工具连接USB',license:'open',maturity:'hot',products:[
-            {name:'MCP SDK',type:'open',desc:'Anthropic开源，月下载9700万次',url:'https://github.com/modelcontextprotocol/typescript-sdk',install:'npm install @modelcontextprotocol/sdk',stars:'10k+'},
-            {name:'MCP Servers',type:'open',desc:'官方MCP服务器集合',url:'https://github.com/modelcontextprotocol/servers',install:'',stars:'5k+'}
-          ]},
-          {id:'a2a',name:'A2A协议',desc:'Agent-to-Agent，智能体间通信',license:'open',maturity:'growing',products:[
-            {name:'A2A Protocol',type:'open',desc:'Google发起Agent互联标准',url:'https://github.com/google/A2A',install:'',stars:'2k+'}
-          ]},
-          {id:'ath',name:'ACP/AG-UI协议',desc:'Agent与编辑器、前端的交互标准（原ATH命名有误，已更正）',license:'open',maturity:'emerging'},
-          {id:'skill',name:'Skill技能体系',desc:'Agent可调用标准化技能包',license:'open',maturity:'growing'}
+      {id:'protocol', num:'7.3', title:'标准协议', desc:'工具接入、智能体协作、支付结算与界面交互四层协议栈', color:'l7', groups:[
+        {name:'工具与上下文接入', modules:[
+          {id:'mcp',name:'MCP协议',desc:'Model Context Protocol：工具/资源/提示的统一接入标准',license:'open',maturity:'hot',
+           caps:[{n:'工具与资源发现',d:'以 tools/resources/prompts 原语暴露服务端能力'},{n:'无状态请求响应',d:'2026-07-28 版取消初始化握手与会话，版本与能力随请求携带'},{n:'OAuth 2.1 授权',d:'RFC 8707/9728 受众绑定令牌，校验授权响应签发方'},{n:'扩展框架',d:'Tasks、MCP Apps 移出核心协议，按扩展版本独立演进'}],
+           products:[
+            {name:'MCP 规范 2026-07-28',type:'open',desc:'第三版大修订：无状态化、Mcp-Method/Mcp-Name 头、server/discover 协商、缓存作用域 ttlMs/cacheScope；Sampling/Roots/Logging 进入弃用期',url:'https://modelcontextprotocol.io/specification/2026-07-28'},
+            {name:'MCP TypeScript SDK',type:'open',desc:'官方 SDK，月下载量 9700 万级',url:'https://github.com/modelcontextprotocol/typescript-sdk',install:'npm install @modelcontextprotocol/sdk'},
+            {name:'MCP Servers',type:'open',desc:'官方服务器集合，社区注册表已收录约 2 万个服务端',url:'https://github.com/modelcontextprotocol/servers'},
+            {name:'Agentic AI Foundation',type:'open',desc:'2025-12-09 Anthropic 将 MCP 捐入 Linux Foundation 下的 AAIF，与 A2A、AGENTS.md 同栈治理',url:'https://aaif.io/'}
+           ]},
+          {id:'skill',name:'Skill技能体系',desc:'Agent Skills：用 SKILL.md 描述可按需加载的可复用技能包',license:'open',maturity:'growing'}
+        ]},
+        {name:'智能体协作', modules:[
+          {id:'a2a',name:'A2A协议',desc:'Agent2Agent：跨框架、跨厂商的智能体发现、委派与协作',license:'open',maturity:'growing',
+           caps:[{n:'Agent Card 发现',d:'发布结构化能力卡，他方智能体读取后直接委派任务'},{n:'任务委派与流式',d:'任务生命周期管理，支持长任务与流式产出'},{n:'签名身份卡',d:'v1.0 起用签名 Agent Card 做密码学身份校验'},{n:'多协议绑定与多租户',d:'同一语义可绑定不同传输，支持企业级租户隔离'}],
+           products:[
+            {name:'A2A v1.0.1',type:'open',desc:'v1.0.0 于 2026-03-12 发布、v1.0.1 于 2026-05-28 勘误；新增多协议绑定、多租户与签名 Agent Card',url:'https://github.com/a2aproject/A2A'},
+            {name:'A2A SDK 与 TCK',type:'open',desc:'Python/Go/Java/JS/C#/Rust 官方 SDK，附 CLI、Inspector 与一致性测试套件'},
+            {name:'Azure AI Foundry / Bedrock AgentCore',type:'mixed',desc:'微软与 AWS 已在平台内建 A2A 支持，作为多云智能体互通默认标准'},
+            {name:'A2A TSC',type:'open',desc:'2026-08-17 成为 AAIF 托管项目，八席技术指导委员会含 Google/Microsoft/AWS/Cisco 等',url:'https://aaif.io/blog/a2a-joins-aaif'}
+           ]}
+        ]},
+        {name:'支付与商业', modules:[
+          {id:'ap2',name:'AP2 智能体支付协议',desc:'Agent Payments Protocol：用签名委托凭证证明用户授权了这笔交易',license:'open',maturity:'emerging',
+           caps:[{n:'授权凭证链',d:'Checkout 与 Payment Mandate 串联，绑定商品、金额与支付工具'},{n:'人工在场与不在场',d:'v0.2 新增 Human-Not-Present，支持预先授权的自主下单'},{n:'收据与角色校验',d:'商户、支付机构、网络按角色校验签名与回执'},{n:'与商务协议集成',d:'作为授权证据层嵌入 UCP 等结账协议，本身不移动资金'}],
+           products:[
+            {name:'AP2 v0.2 规范',type:'open',desc:'2026-04-28 随捐赠发布：把 Intent/Cart Mandate 重构为开放/关闭形态的 Checkout 与 Payment Mandate，SD-JWT 承载，新增自主支付；仍为 pre-1.0',url:'https://github.com/google-agentic-commerce/AP2'},
+            {name:'FIDO Alliance',type:'open',desc:'Google 于 2026-04-28 将 AP2 捐给 FIDO Alliance，Mastercard 同步捐出 Verifiable Intent；截至 2026-10-31 尚无 FIDO 正式规范',url:'https://fidoalliance.org/'},
+            {name:'UCP AP2 扩展',type:'open',desc:'UCP 自 2026-08-25 版以 dev.ucp.common.payment.ap2_mandate 扩展承载 AP2 委托凭证'}
+           ]},
+          {id:'x402',name:'x402 按次支付协议',desc:'复用 HTTP 402 状态码，让 Agent 与 API 在请求内完成付费',license:'open',maturity:'growing',
+           caps:[{n:'402 支付握手',d:'服务端返回价格与收款方式，客户端带支付证明重试'},{n:'Facilitator 结算',d:'托管验证与链上结算，支持 gas 代付'},{n:'稳定币与多链',d:'以 USDC 为主，支持 EVM 多链、Solana、Stellar、Aptos 等'},{n:'额度与授权',d:'按次计费，配合上限授权控制单次与累计支出'}],
+           products:[
+            {name:'x402 规范 v2',type:'open',desc:'2026 年 v2 把支付数据全部移入 HTTP 头、去掉 X- 前缀，改用 CAIP-2 网络标识；SDK @x402/core 2.0.0 同步发布，向后兼容 v1',url:'https://github.com/x402-foundation/x402'},
+            {name:'x402 Foundation',type:'open',desc:'Linux Foundation 于 2026-07-14 宣布运营启动，Coinbase 完成协议捐赠，40+ 成员含 Visa/Mastercard/Stripe/Google/AWS/Cloudflare',url:'https://www.linuxfoundation.org/press/linux-foundation-announces-operational-launch-of-x402-foundation'},
+            {name:'Coinbase CDP Facilitator',type:'mixed',desc:'托管结算与 gas 代付；2026-03 起借 Permit2 与 Gas Sponsorship 支持任意 ERC-20',url:'https://www.coinbase.com/developer-platform/discover/launches/x402-ERC20'}
+           ]}
+        ]},
+        {name:'客户端与界面交互', modules:[
+          {id:'acp',name:'ACP 智能体客户端协议',desc:'Agent Client Protocol：编辑器/IDE 与编码 Agent 的 JSON-RPC 标准',license:'open',maturity:'growing',
+           caps:[{n:'JSON-RPC over stdio',d:'编辑器拉起 Agent 子进程，按请求响应与通知交互'},{n:'会话与权限',d:'会话生命周期、文件读写与命令执行的逐次授权'},{n:'IDE 能力暴露',d:'把多文件编辑、代码库上下文与审查工具开放给 Agent'},{n:'注册表分发',d:'实现一次即可被所有兼容客户端发现与安装'}],
+           products:[
+            {name:'ACP 规范',type:'open',desc:'Zed 发起、Apache-2.0；定位对标 LSP，统一编辑器与编码 Agent 的通信层',url:'https://agentclientprotocol.com'},
+            {name:'Gemini CLI ACP 模式',type:'open',desc:'官方参考实现，gemini --acp 以 JSON-RPC over stdio 接受 IDE 控制',url:'https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/acp-mode.md'},
+            {name:'ACP Registry',type:'open',desc:'2026-01 上线，已登记 Claude Code、Codex CLI、GitHub Copilot CLI、Gemini CLI、OpenCode、Kimi CLI、Qwen Code 等；Zed 与 JetBrains 内建入口',url:'https://zed.dev/blog/acp-registry'},
+            {name:'JetBrains ACP',type:'mixed',desc:'2025-10 与 Zed 合作把 ACP 接入 JetBrains IDE，实现跨编辑器互操作',url:'https://www.jetbrains.com/acp/'}
+           ]},
+          {id:'agui',name:'AG-UI 智能体前端协议',desc:'Agent-User Interaction Protocol：Agent 后端到前端应用的双向事件流',license:'open',maturity:'hot',
+           caps:[{n:'双向事件流',d:'文本增量、工具调用、状态补丁以统一事件推给前端'},{n:'人机协同中断',d:'HITL 中断与审批在原会话内闭环'},{n:'共享状态与多模态结果',d:'前端与 Agent 共享状态，工具结果可含图像等多模态内容'},{n:'生成式 UI 桥接',d:'以 A2UI 等声明式组件渲染 Agent 生成的界面'}],
+           products:[
+            {name:'AG-UI 1.0',type:'open',desc:'2026-09-30 发布稳定规范与 JSON Schema，TS/Python/.NET SDK 由 schema 生成；新增子 Agent、自定义元数据、多模态工具结果、HITL 中断与 token 计量，向后兼容',url:'https://github.com/ag-ui-protocol/ag-ui'},
+            {name:'@ag-ui/core',type:'open',desc:'官方 TypeScript 核心包，SSE 为默认传输，可选 Protobuf 二进制格式',url:'https://www.npmjs.com/package/@ag-ui/core',install:'npm install @ag-ui/core'},
+            {name:'CopilotKit',type:'open',desc:'React/Angular/Vue/React Native 客户端，Channels SDK 可延伸到 Slack、Teams、WhatsApp 等消息平台',url:'https://www.copilotkit.ai'},
+            {name:'框架桥接',type:'open',desc:'LangChain、LangGraph、Mastra、Pydantic AI、Claude Managed Agents 等以桥接层接入 AG-UI'}
+           ]},
+          {id:'a2ui',name:'A2UI 生成式界面协议',desc:'Agent-to-User Interface：Agent 输出声明式组件树，客户端用原生控件渲染',license:'open',maturity:'growing',
+           caps:[{n:'声明式组件消息',d:'Agent 只发组件与数据描述，不执行任意代码'},{n:'受控渲染',d:'客户端按自有设计系统与目录渲染，天然隔离风险'},{n:'目录与版本协商',d:'声明支持的目录版本，Agent 据此生成可用组件'},{n:'跨端渲染器',d:'Web、Flutter、Jetpack Compose、SwiftUI 多端复用同一份消息'}],
+           products:[
+            {name:'A2UI 规范',type:'open',desc:'Google 2025-12-15 发布、Apache-2.0；v0.9.1 为当前生产版本，1.0 于 2026-11 发布，各端渲染器跟进节奏不一',url:'https://github.com/a2ui-project/a2ui'},
+            {name:'a2ui_flutter',type:'open',desc:'2026-11-17 随 A2UI 1.0 发布，由原 genui 更名，支持移动/Web/桌面',url:'https://flutter.dev/blog/a2ui-launch'},
+            {name:'Jetpack Compose A2UI',type:'open',desc:'Android 官方渲染器，当前支持规范 0.9.1，1.0.0-alpha03 于 2026-12-02 发布',url:'https://developer.android.com/develop/ui/compose/agentic'},
+            {name:'CopilotKit Generative UI',type:'open',desc:'内建 70 个标准组件的目录，A2UI 原生跑在 AG-UI 事件流之上',url:'https://www.copilotkit.ai/blog/introducing-a2ui-1-0'}
+           ]}
         ]}
       ]},
       {id:'mlops', num:'7.4', title:'MLOps/LLMOps平台', desc:'AI模型全生命周期管理', color:'l7', groups:[
@@ -1687,10 +1739,6 @@ const DETAIL_ENRICH = {
   'aieng:bailian': {
     c: [['Agent 2.0','自主规划调用工具'],['工作流','可视化节点编排'],['模型广场','通义与第三方模型']],
     p: [['阿里云百炼','closed','全链路AI应用运营平台','https://bailian.console.aliyun.com','Agent 2.0'],['通义千问 Qwen','open','开源模型族','https://github.com/QwenLM/Qwen3','模型广场'],['百炼MCP市场','closed','千余MCP服务接入','','工作流']]
-  },
-  'aieng:ath': {
-    c: [['Agent-Client','编辑器与Agent通信'],['Agent-UI','事件流驱动前端'],['编辑器集成','本地Agent接入IDE']],
-    p: [['Agent Client Protocol','open','Zed发起，编辑器与Agent标准','https://github.com/agentclientprotocol/agent-client-protocol','Agent-Client'],['AG-UI','open','Agent与前端界面事件协议','https://github.com/ag-ui-protocol/ag-ui','Agent-UI']]
   },
   'aieng:skill': {
     c: [['技能定义','结构化指令与脚本'],['渐进加载','按需读取省上下文'],['权限边界','工具与文件白名单']],
@@ -2468,7 +2516,7 @@ const OVERVIEW_LAYERS = [
     {name:'Harness六层',desc:'模型接入-工具-记忆-规划-执行-护栏全链路',techs:['模型接入','工具调用','记忆管理','规划推理','执行编排','安全护栏']},
     {name:'Agent框架',desc:'通用智能体开发框架与编排运行时',techs:['LangChain','CrewAI','AutoGen','Swarm']},
     {name:'Agent运行时',desc:'沙箱隔离与代码执行，给智能体划安全边界',techs:['microVM','gVisor','Firecracker','OpenShell']},
-    {name:'协议标准',desc:'智能体互联互通协议与工具生态',techs:['MCP','A2A','Function Calling','工具协议']},
+    {name:'协议标准',desc:'工具接入、智能体协作、支付结算、界面交互四层协议栈',techs:['MCP','A2A','AP2','x402','ACP','AG-UI','A2UI']},
     {name:'模型工程',desc:'MLOps/提示工程/评测/可观测',techs:['MLOps','Prompt工程','模型评测','LLM可观测']}
   ]},
   {num:'L6',name:'AI模型与算法',color:'l6',modules:[
@@ -2553,6 +2601,17 @@ function drillLocate(viewKey, modName) {
       setTimeout(() => { c.style.boxShadow = ''; }, 1800);
     }
   });
+  if (!hit) {
+    const layers = document.querySelectorAll('#view-' + viewKey + ' .arch-layer');
+    layers.forEach(l => {
+      const t = l.querySelector('.layer-title');
+      if (hit || !t || !matchText(t.textContent, modName)) return;
+      hit = true;
+      l.scrollIntoView({behavior: 'smooth', block: 'center'});
+      l.style.boxShadow = '0 0 0 3px var(--l6)';
+      setTimeout(() => { l.style.boxShadow = ''; }, 1800);
+    });
+  }
   if (!hit) {
     const first = document.querySelector('#view-' + viewKey + ' .arch-layer');
     if (first) first.scrollIntoView({behavior: 'smooth', block: 'start'});
