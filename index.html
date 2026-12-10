@@ -1090,11 +1090,12 @@ const ARCH_DATA = {
             {name:'智元GO-2',type:'closed',desc:'动作思维链+异步双系统'},
             {name:'蚂蚁灵波',type:'mixed',desc:'通用机器人大脑'}
           ]},
-          {id:'worldmodel',name:'世界模型',desc:'物理世界仿真与预测，下一代范式',license:'mixed',maturity:'hot',products:[
-            {name:'Genie 3',type:'closed',desc:'DeepMind世界模型'},
-            {name:'混元1.5',type:'mixed',desc:'腾讯世界模型'},
-            {name:'Marble',type:'open',desc:'开源世界模型',url:'https://github.com/marble-ai',install:'',stars:''},
-            {name:'李飞飞Atlas',type:'mixed',desc:'空间上下文三维构建'}
+          {id:'worldmodel',name:'世界模型',desc:'物理世界仿真与预测，为具身智能提供可交互训练环境（向下依赖 3.1 算力、向上支撑 1.4 本体）',license:'mixed',maturity:'hot',products:[
+            {name:'Genie 4',type:'closed',desc:'DeepMind 2026-11 发布，自然语言实时改写世界，接入 Project Genie、Gemini API 与 AI Studio',url:'https://deepmind.google/models/genie/'},
+            {name:'Genie 3',type:'closed',desc:'首个实时交互通用世界模型，720p/24fps，单次生成约 1 分钟',url:'https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/'},
+            {name:'HY-World 2.0',type:'open',desc:'腾讯混元世界模型 2.0，2026-04 开源，文/图/视频生成 3DGS/Mesh 并兼容 Unity/UE',url:'https://3d-models.hunyuan.tencent.com/world/'},
+            {name:'Marble',type:'closed',desc:'World Labs（李飞飞）商用 3D 世界模型，支持导出 Gaussian splat/Mesh，非开源项目',url:'https://worldlabs.ai/blog/marble-world-model'},
+            {name:'Cosmos 3',type:'open',desc:'NVIDIA 物理 AI 世界基础模型，源码 Apache-2.0、权重 OpenMDW 1.1',url:'https://www.nvidia.com/en-us/ai/cosmos/'}
           ]}
         ]}
       ]},
@@ -1407,6 +1408,24 @@ const ARCH_DATA = {
           {id:'promptmgmt',name:'Prompt/Skill管理',desc:'提示词版本与技能市场',license:'open',maturity:'growing',products:[
             {name:'Promptflow',type:'open',desc:'微软Prompt工程工具',url:'https://github.com/microsoft/promptflow',install:'pip install promptflow',stars:'3k+'},
             {name:'LangSmith Prompt Hub',type:'mixed',desc:'Prompt管理与共享'}
+          ]}
+        ]},
+        {name:'可观测与评测（AgentOps）', modules:[
+          {id:'llmtrace',name:'LLM/Agent 追踪与可观测',desc:'采集模型、工具与多智能体调用轨迹，承接 7.1 Harness 与 7.2 框架运行时',license:'mixed',maturity:'growing',products:[
+            {name:'OpenTelemetry GenAI 语义约定',type:'open',desc:'gen_ai.* 跨厂商追踪标准；截至 2026-12 仍为 Development，尚无稳定版',url:'https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/'},
+            {name:'Langfuse',type:'open',desc:'MIT、OTel 原生、可自托管，追踪/评测/Prompt 管理一体，35k+ stars',url:'https://github.com/langfuse/langfuse'},
+            {name:'Arize Phoenix',type:'mixed',desc:'基于 OpenTelemetry，源码可见但为 ELv2（非 OSI 开源）',url:'https://github.com/Arize-ai/phoenix'},
+            {name:'LangSmith',type:'closed',desc:'LangChain 商业可观测与评测平台'}
+          ]},
+          {id:'aigateway',name:'AI 网关与模型路由',desc:'统一 OpenAI 兼容入口，做成本/质量路由与配额治理，向下对接 6.1 模型族、向上服务 9.x 应用',license:'mixed',maturity:'hot',products:[
+            {name:'LiteLLM',type:'open',desc:'MIT，140+ 供应商/1,892 模型，自托管 Proxy 含预算与成本追踪，64k+ stars',url:'https://github.com/BerriAI/litellm'},
+            {name:'Portkey Gateway',type:'mixed',desc:'核心网关 MIT 可自托管，控制面闭源；2.0 仍为预发布',url:'https://github.com/Portkey-AI/gateway'},
+            {name:'Cloudflare AI Gateway',type:'closed',desc:'托管服务，提供缓存、限流、Auto Router、日志与分析',url:'https://developers.cloudflare.com/ai-gateway/'}
+          ]},
+          {id:'agenteval',name:'Agent 评测与回归',desc:'面向多轮工具调用任务的基准、过程打分与 CI 回归门禁',license:'mixed',maturity:'growing',products:[
+            {name:'Inspect AI',type:'open',desc:'UK AISI 与 Meridian Labs 维护，MIT，200+ 预置评测，支持 MCP 工具与沙箱',url:'https://github.com/UKGovernmentBEIS/inspect_ai'},
+            {name:'DeepEval',type:'open',desc:'Apache-2.0，pytest 式断言，50+ 指标覆盖 Agent/RAG/多轮',url:'https://github.com/confident-ai/deepeval'},
+            {name:'Braintrust',type:'closed',desc:'商业评测、数据集与实验平台'}
           ]}
         ]}
       ]}
@@ -1880,6 +1899,22 @@ const DETAIL_ENRICH = {
     c: [['TSV 堆叠 NAND','8/16 层 NAND die 堆叠，CBA 晶圆键合'],['UCIe 接口','首版标准采用 UCIe，可挂接多厂商 XPU'],['KV/权重下沉','以低成本容量承载长上下文 KV Cache 与模型权重']],
     p: [['Sandisk HBF','closed','BiCS 8/9 + CBA；目标带宽接近 HBM、容量为 HBM 的 8–16×，2026 H2 首样','https://www.sandisk.com/en-ap/company/newsroom/press-releases/2025/2025-08-06-sandisk-to-collaborate-with-sk-hynix-to-drive-standardization-of-high-bandwidth-flash-memory-technology','TSV 堆叠 NAND'],['SK hynix HBF','closed','与 Sandisk 共建标准；2026-08 公布首版规范，单堆叠最高 512GB、0.4–3.0TB/s（据二手汇总，官方原文待核实）','https://news.skhynix.com/en/ai-infra-summit-2026/','UCIe 接口'],['Kioxia','closed','NAND 与 CBA 工艺供应商，参与 HBF 生态','','TSV 堆叠 NAND']]
   },
+  'aimodel:worldmodel': {
+    c: [['交互式生成','文本/图像生成可实时探索的三维环境'],['物理预测','预测环境演化与动作后果'],['仿真训练','为具身智能体提供可扩展课程'],['资产导出','输出 3DGS/Mesh/视频供引擎复用']],
+    p: [['Genie 4','closed','DeepMind 最新世界模型，Project Genie 与 Gemini API 可用','https://deepmind.google/models/genie/','交互式生成'],['HY-World 2.0','open','腾讯混元开源，兼容 Unity/UE','https://3d-models.hunyuan.tencent.com/world/','资产导出'],['Cosmos 3','open','NVIDIA 物理 AI 世界基础模型','https://www.nvidia.com/en-us/ai/cosmos/','物理预测'],['Marble','closed','World Labs 商用 3D 世界模型','https://worldlabs.ai/blog/marble-world-model','资产导出']]
+  },
+  'aieng:llmtrace': {
+    c: [['调用链追踪','记录 prompt、检索、工具调用与输出'],['成本与延迟','按租户与模型归集 token 与费用'],['在线评测','对真实流量跑 LLM-as-Judge']],
+    p: [['OpenTelemetry GenAI','open','跨厂商追踪语义约定，仍处 Development','https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/','调用链追踪'],['Langfuse','open','MIT，可自托管','https://github.com/langfuse/langfuse','在线评测'],['Arize Phoenix','mixed','ELv2 源码可见','https://github.com/Arize-ai/phoenix','调用链追踪'],['LangSmith','closed','商业平台','','在线评测']]
+  },
+  'aieng:aigateway': {
+    c: [['统一入口','OpenAI 兼容协议聚合多供应商'],['路由与降级','按成本/质量/可用性选模型并回退'],['配额治理','虚拟密钥、预算与速率限制']],
+    p: [['LiteLLM','open','MIT，140+ 供应商','https://github.com/BerriAI/litellm','配额治理'],['Portkey Gateway','mixed','核心 MIT、控制面闭源','https://github.com/Portkey-AI/gateway','路由与降级'],['Cloudflare AI Gateway','closed','托管缓存/限流/日志','https://developers.cloudflare.com/ai-gateway/','路由与降级']]
+  },
+  'aieng:agenteval': {
+    c: [['任务级基准','多轮工具调用与端到端任务成功率'],['过程打分','工具正确性、计划遵循与轨迹评分'],['回归门禁','接入 CI，对比基线阻断退化']],
+    p: [['Inspect AI','open','UK AISI，MIT，200+ 评测','https://github.com/UKGovernmentBEIS/inspect_ai','任务级基准'],['DeepEval','open','Apache-2.0，pytest 式断言','https://github.com/confident-ai/deepeval','回归门禁'],['Braintrust','closed','商业评测平台','','过程打分']]
+  }
 };
 const DAILY_NEWS = [
     {cat:'大模型', text:'Google DeepMind 发布 Nano Banana 3 图像模型：支持图层分离与对象级精修', detail:'12月9日，Google DeepMind 发布称迄今最精确的图像模型 Nano Banana 3：支持点选或提示词隔离单对象编辑，可把平面图拆为背景、物体与文字三层并补全遮挡，按十六进制色值改色、按字体名重排文字、生成透明底素材，并经 API 或 Flow 输出可编辑 SVG。原生 1K/2K 可放大至 4K/8K，已在 Gemini、搜索、Flow 与 API 上线，每张 0.034 美元起。', source:'iCreat AI News/TechCrunch', url:'https://icreat.ai/ai-news/daily/2026-12-09'},
