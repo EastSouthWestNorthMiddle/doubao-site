@@ -876,6 +876,29 @@ const ARCH_DATA = {
             {name:'Istio',type:'open',desc:'最流行的服务网格',url:'https://github.com/istio/istio',install:'',stars:'35k+'},
             {name:'Linkerd',type:'open',desc:'轻量级服务网格',url:'https://github.com/linkerd/linkerd2',install:'',stars:'10k+'}
           ]}
+        ]},
+        {name:'AI 原生运行时与调度', modules:[
+          {id:'dra',name:'动态资源分配（DRA）',desc:'ResourceSlice 描述设备属性、ResourceClaim 声明需求，可按显存、互连拓扑与分区申请加速器；K8s 1.34 核心 GA、1.37 扩展资源 GA，调度器不抢占已分配设备（向下对接 L3 加速器）',license:'open',maturity:'hot',products:[
+            {name:'Kubernetes DRA',type:'open',desc:'核心 API 于 1.34 毕业，从“申请 2 张卡”升级为按属性申请设备',url:'https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/how-dra-works/',install:'',stars:''},
+            {name:'Karpenter 1.15 DRA',type:'open',desc:'按待处理 ResourceClaim 评估机型，支持 scale-from-zero；Alpha 默认关闭',url:'https://docs.aws.amazon.com/eks/latest/userguide/device-management.html',install:'',stars:''},
+            {name:'NVIDIA GPU Operator 26.7.2',type:'closed',desc:'驱动、设备插件、容器工具链与 DRA 驱动统一交付（2026-10 发布）',url:'https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/',install:'',stars:''}
+          ]},
+          {id:'infergw',name:'推理网关（InferencePool + EPP）',desc:'按队列深度、KV 缓存占用与前缀命中把请求挑到具体模型 Pod；InferencePool 定义契约、EPP 做端点选择（向上服务 L6 推理、向下依赖 4.1 调度）',license:'open',maturity:'hot',products:[
+            {name:'Gateway API Inference Extension',type:'open',desc:'v1.5 / v1.6 定义 InferencePool 与端点选择协议，主流网关已跟进',url:'https://docs.vllm.ai/projects/production-stack/en/latest/deployment/gateway-inference-extension.html',install:'',stars:''},
+            {name:'llm-d Router v0.9',type:'open',desc:'多 EPP 高可用、drain-timeout 优雅退出；流控默认 60 秒 / 5000 请求',url:'https://llm-d.ai/blog/llm-d-v0.9-hardened-for-scale',install:'',stars:''},
+            {name:'vLLM Production Stack',type:'open',desc:'vLLM 官方生产栈，含推理网关、路由与可观测',url:'https://docs.vllm.ai/projects/production-stack/',install:'',stars:''}
+          ]},
+          {id:'confcontainer',name:'机密容器（CoCo）',desc:'Kata 微 VM 加 TDX / SEV-SNP / CCA 与 GPU 机密计算，远程证明通过后才放行镜像密钥，把租户、运维与宿主一并移出信任边界（服务 8.2 数据主权）',license:'mixed',maturity:'growing',products:[
+            {name:'Confidential Containers',type:'open',desc:'CNCF 项目，kata-qemu-tdx / snp / nvidia-gpu 等 RuntimeClass 覆盖裸机与 peer-pod',url:'https://confidentialcontainers.org/docs/getting-started/',install:'',stars:''},
+            {name:'Kata Containers',type:'open',desc:'轻量 VM 隔离运行时，CoCo 的底座',url:'https://katacontainers.io/',install:'',stars:''},
+            {name:'NVIDIA CoCo RA 1.0',type:'mixed',desc:'2026-05 首个 GA 参考架构，GPU 推理跑在硬件度量的机密 VM 内；生产部署需授权',url:'https://docs.nvidia.com/enterprise-reference-architectures/deploying-proprietary-models-confidential-compute-self-hosted-kubernetes/latest/reference-implementations.html',install:'',stars:''},
+            {name:'AKS Confidential Containers',type:'closed',desc:'AKS 预览版，AMD SEV-SNP 加 Azure Linux',url:'https://learn.microsoft.com/en-us/azure/aks/confidential-containers-overview',install:'',stars:''}
+          ]},
+          {id:'kueue',name:'批调度与配额（Kueue）',desc:'调度器前的准入控制器，按 ClusterQueue 配额与公平份额决定作业何时起步；v0.21 新增 CapacityBuffer，等自动扩缩容真正有容量再放行',license:'open',maturity:'growing',products:[
+            {name:'Kueue v0.21',type:'open',desc:'2026-12-08 与 Karpenter 打通，CapacityBuffer 准入检查（Alpha）',url:'https://kubernetes.io/blog/2026/12/08/kueue-karpenter-capacitybuffers/',install:'',stars:''},
+            {name:'Volcano',type:'open',desc:'批处理与 Gang 调度，训练作业整组起停',url:'https://volcano.sh/',install:'',stars:''},
+            {name:'JobSet',type:'open',desc:'分布式 Job 组 API，配合 Kueue 做协同失败处理',url:'https://jobset.sigs.k8s.io/',install:'',stars:''}
+          ]}
         ]}
       ]},
       {id:'db', num:'4.2', title:'数据库全景', desc:'结构化与非结构化数据存储', color:'l4', groups:[
@@ -903,10 +926,11 @@ const ARCH_DATA = {
           ]}
         ]},
         {name:'AI专用数据库', modules:[
-          {id:'vector',name:'向量数据库',desc:'Embedding存储与相似度检索，RAG核心',license:'mixed',maturity:'hot',products:[
-            {name:'Milvus',type:'open',desc:'开源向量数据库，云原生',url:'https://github.com/milvus-io/milvus',install:'docker run milvusdb/milvus',stars:'30k+'},
-            {name:'Qdrant',type:'open',desc:'Rust编写的高性能向量数据库',url:'https://github.com/qdrant/qdrant',install:'pip install qdrant-client',stars:'20k+'},
-            {name:'Weaviate',type:'open',desc:'开源向量搜索引擎',url:'https://github.com/weaviate/weaviate',install:'',stars:'12k+'},
+          {id:'vector',name:'向量数据库',desc:'Embedding 存储与混合检索，RAG 与 Agent 记忆的核心底座',license:'mixed',maturity:'hot',products:[
+            {name:'Milvus',type:'open',desc:'3.0.3（2026-10）在线增删列，换 Embedding 模型无需重建',url:'https://github.com/milvus-io/milvus',install:'docker run milvusdb/milvus',stars:'46k+'},
+            {name:'Qdrant',type:'open',desc:'1.20（2026-10）全文索引直接算 BM25，专名与 ID 召回不再另建稀疏向量',url:'https://github.com/qdrant/qdrant',install:'pip install qdrant-client',stars:'35k+'},
+            {name:'pgvector',type:'open',desc:'0.8.7（2026-10）与业务表同事务，10M 向量以内首选',url:'https://github.com/pgvector/pgvector',install:'',stars:'23k+'},
+            {name:'Weaviate',type:'open',desc:'开源向量搜索引擎，内置 BM25 混合检索',url:'https://github.com/weaviate/weaviate',install:'',stars:'12k+'},
             {name:'Chroma',type:'open',desc:'轻量级向量数据库，AI应用首选',url:'https://github.com/chroma-core/chroma',install:'pip install chromadb',stars:'18k+'},
             {name:'Pinecone',type:'closed',desc:'全托管向量数据库服务'}
           ]},
@@ -968,6 +992,40 @@ const ARCH_DATA = {
           {id:'stream',name:'流处理',desc:'Flink，实时计算',license:'open',maturity:'mature',products:[
             {name:'Apache Flink',type:'open',desc:'流批一体计算引擎',url:'https://github.com/apache/flink',install:'',stars:'25k+'}
           ]}
+        ]},
+        {name:'语义层与数据智能体', modules:[
+          {id:'semlayer',name:'语义层（Semantic Layer）',desc:'指标、维度、关系与权限在数据层定义一次，由引擎编译成 SQL，BI 与 Agent 共用同一口径（依赖 5.1 湖仓、4.2 目录服务）',license:'mixed',maturity:'hot',products:[
+            {name:'dbt Semantic Layer',type:'mixed',desc:'指标即代码（MetricFlow），由 dbt 平台编译下发，2026-05 起提供 MCP 接入',url:'https://github.com/dbt-labs/dbt-core',install:'',stars:''},
+            {name:'Unity Catalog Metric Views',type:'mixed',desc:'Databricks 2026-04 GA，核心实现开源进 Apache Spark；2026-12 可下发 Power BI 语义模型',url:'https://www.databricks.com/blog/redefining-semantics-data-layer-future-bi-and-ai',install:'',stars:''},
+            {name:'Snowflake Semantic Views',type:'closed',desc:'Cortex Analyst / Cortex Agents 的语义视图，维度、指标与已验证查询一并治理',url:'https://www.snowflake.com/en/developers/guides/build-autonomous-sql-pipelines-for-ai-agents/',install:'',stars:''}
+          ]},
+          {id:'dataagent',name:'数据 Agent（受控 NL2SQL）',desc:'自然语言先经语义层编译为受治理的 SQL，不让模型直读裸表；把表列定位与查询拼装解耦（向上支撑 L9 智能分析）',license:'mixed',maturity:'hot',products:[
+            {name:'Databricks Genie',type:'closed',desc:'基于 Metric Views 的对话式分析，指标解析到唯一口径；Genie for Industries 2026-12-10 GA',url:'https://learn.microsoft.com/da-dk/azure/databricks/release-notes/product/2026/december',install:'',stars:''},
+            {name:'Snowflake Cortex Analyst',type:'closed',desc:'语义视图上的自然语言问答，SQL 由语义层生成',url:'https://www.snowflake.com/en/developers/guides/build-autonomous-sql-pipelines-for-ai-agents/',install:'',stars:''},
+            {name:'Vanna',type:'open',desc:'开源 RAG-to-SQL 框架，可接向量库做 schema 检索',url:'https://github.com/vanna-ai/vanna',install:'pip install vanna',stars:''}
+          ]},
+          {id:'mcpsemantic',name:'MCP 数据服务端',desc:'把“列指标 / 查指标 / 描述指标”包装成 MCP 工具，Agent 只按批准定义取数、不接触裸表（依赖 7.3 MCP 规范）',license:'open',maturity:'growing',products:[
+            {name:'dbt MCP Server',type:'open',desc:'dbt 官方 MCP，向 Agent 暴露模型、指标与运行历史',url:'https://github.com/dbt-labs/dbt-mcp',install:'',stars:''},
+            {name:'Unity Catalog Functions as Tools',type:'open',desc:'目录内注册函数可直接作为 LangChain / LlamaIndex / OpenAI Agent 工具',url:'https://www.unitycatalog.io/',install:'',stars:''},
+            {name:'Snowflake Cortex Agents',type:'closed',desc:'托管数据 Agent，语义视图加工具编排，按角色授权取数',url:'https://www.snowflake.com/en/developers/guides/build-autonomous-sql-pipelines-for-ai-agents/',install:'',stars:''}
+          ]}
+        ]},
+        {name:'开放表格式与开放目录', modules:[
+          {id:'icebergv3',name:'开放表格式 v3（Iceberg v3）',desc:'删除向量（Puffin）、行谱系、VARIANT / GEOMETRY / 纳秒时间戳，把行级更新与半结构化数据留在开放格式内；Iceberg 1.12.0 于 2026-09-29 发布',license:'open',maturity:'hot',products:[
+            {name:'Apache Iceberg 1.12.0',type:'open',desc:'2026-09-29 发布，777 commits / 142 贡献者；Spark 支持 3.5、4.0、4.1',url:'https://iceberg.apache.org/releases/',install:'',stars:''},
+            {name:'Amazon S3 Tables',type:'closed',desc:'2026-09-30 起支持 Iceberg v3 全部数据类型，v2 表可原地升级',url:'https://aws.amazon.com/cn/blogs/china/amazon-s3-tables-now-support-all-apache-iceberg-v3-data-types/',install:'',stars:''},
+            {name:'Databricks Iceberg v3',type:'closed',desc:'2026-09 进入 Public Preview，Iceberg 与 Delta 共用同一数据层',url:'https://www.databricks.com/blog/next-era-open-lakehouse-apache-icebergtm-v3-public-preview-databricks',install:'',stars:''},
+            {name:'Snowflake Iceberg v3',type:'closed',desc:'v3 新类型与删除向量读取为 Public Preview（2026-03），删除向量写入仍在推进',url:'https://www.snowflake.com/en/developers/guides/interoperable/',install:'',stars:''}
+          ]},
+          {id:'ducklake',name:'SQL 目录湖仓（DuckLake 1.0）',desc:'元数据放进事务型 SQL 库（Postgres / MySQL / SQLite），数据仍为 Parquet；元数据查询变成索引查找，不再解析海量清单文件',license:'open',maturity:'growing',products:[
+            {name:'DuckLake 1.0',type:'open',desc:'2026-04-13 GA，MIT 许可；支持数据内联、排序表、桶分区与 Iceberg 兼容删除向量',url:'https://www.ducklake.select/2026/04/13/ducklake-10/',install:'',stars:''},
+            {name:'DuckDB 1.5.2',type:'open',desc:'DuckLake 参考实现随 1.5.2 发布；Iceberg 扩展支持 GEOMETRY 与分区表更新删除',url:'https://www.duckdb.org/2026/04/13/announcing-duckdb-152',install:'',stars:''}
+          ]},
+          {id:'opencatalog',name:'开放目录（Iceberg REST / Polaris / UC OSS）',desc:'统一 REST 目录接口把表、卷、函数与权限收进同一控制面，跨引擎可移植；也是 Agent 取数与多引擎读写的入口（向下依赖开放表格式）',license:'open',maturity:'growing',products:[
+            {name:'Apache Polaris 1.4.1',type:'open',desc:'2026-02-18 升为 ASF 顶级项目，厂商中立的 Iceberg REST 目录实现',url:'https://polaris.apache.org/',install:'',stars:''},
+            {name:'Unity Catalog OSS 0.7',type:'open',desc:'Apache-2.0，LF AI & Data 托管；0.7 起原生 Iceberg 表，目录函数可作 AI 工具',url:'https://www.unitycatalog.io/',install:'',stars:''},
+            {name:'AWS Glue Iceberg REST',type:'closed',desc:'区域化 REST 端点加 SigV4 鉴权，AWS 栈内的托管目录',url:'https://docs.aws.amazon.com/glue/',install:'',stars:''}
+          ]}
         ]}
       ]},
       {id:'datagov', num:'5.2', title:'数据治理与隐私计算', desc:'数据质量与安全合规', color:'l5', groups:[
@@ -1027,6 +1085,19 @@ const ARCH_DATA = {
           {id:'synth',name:'合成数据',desc:'AI生成训练数据，解决数据稀缺',license:'open',maturity:'growing',products:[
             {name:'Gretel',type:'open',desc:'合成数据生成平台',url:'https://github.com/gretelai/gretel-synthetics',install:'',stars:'1k+'},
             {name:'SDV',type:'open',desc:'合成数据 vault',url:'https://github.com/sdv-dev/SDV',install:'pip install sdv',stars:'2k+'}
+          ]}
+        ]},
+        {name:'智能体记忆与上下文存储', modules:[
+          {id:'agentmem',name:'分层记忆（Agent Memory）',desc:'短期会话、长期事实、工作区文件三层分离，靠压缩与按需检索而非堆长上下文；向上支撑 7.1 Harness 的记忆层',license:'mixed',maturity:'hot',products:[
+            {name:'Mem0',type:'open',desc:'开源记忆层，抽取事实与偏好并跨会话召回',url:'https://github.com/mem0ai/mem0',install:'pip install mem0ai',stars:''},
+            {name:'Zep / Graphiti',type:'open',desc:'时序知识图谱记忆，按时间线组织事实与关系',url:'https://github.com/getzep/graphiti',install:'',stars:''},
+            {name:'Redis Iris',type:'closed',desc:'实时上下文引擎：短期内存、长期记忆与向量检索一体',url:'https://redis.io/blog/context-engineering-ai/',install:'',stars:''},
+            {name:'火山引擎 ContextBucket',type:'closed',desc:'托管上下文底座：ContextSet 隔离记忆与工作区，向量加 BM25 加 Rerank 三路召回',url:'http://m.toutiao.com/group/7647394060633850395/',install:'',stars:''}
+          ]},
+          {id:'hybridret',name:'混合检索（BM25 + 向量 + Rerank）',desc:'关键词与语义双路召回再重排，解决专名、ID 与模糊描述混在一句里的召回问题；RAG 与记忆层共用的检索底座',license:'open',maturity:'hot',products:[
+            {name:'Qdrant 1.20',type:'open',desc:'2026-10-22 发布，全文索引直接算 BM25，无需额外稀疏向量',url:'https://github.com/qdrant/qdrant',install:'pip install qdrant-client',stars:''},
+            {name:'Milvus 3.0',type:'open',desc:'2026-10-14 发布 3.0.3；服务中在线增删列，换 Embedding 模型无需重建',url:'https://milvus.io/docs',install:'',stars:''},
+            {name:'pgvector 0.8.7',type:'open',desc:'2026-10-01 发布，修复 IVFFlat 构建缓冲区溢出；0.9 将为 HNSW 引入异步 IO',url:'https://github.com/pgvector/pgvector',install:'',stars:''}
           ]}
         ]}
       ]}
@@ -1591,6 +1662,54 @@ const ARCH_DATA = {
 // ===== 今日动态数据 =====
 // ===== 明细增强：子能力 + 代表方案（2026-12-05 补齐 67 个空模块）=====
 const DETAIL_ENRICH = {
+  'softdata:semlayer': {
+    c: [['指标即代码','维度、度量与口径随代码评审版本化'],['语义编译','引擎把逻辑查询编译成方言正确的 SQL'],['权限继承','指标沿用底层表与列的行列权限']],
+    p: []
+  },
+  'softdata:dataagent': {
+    c: [['表列定位','先在语义模型里定位维度与度量'],['受控拼装','只从编译结果取表名列名，避免幻觉'],['结论回溯','答案附带指标定义与查询血缘']],
+    p: []
+  },
+  'softdata:mcpsemantic': {
+    c: [['指标工具','列指标、查指标、描述指标三原语'],['取数审计','每次调用留租户、指标与过滤条件'],['只读优先','默认不给 Agent 裸表写权限']],
+    p: []
+  },
+  'softdata:icebergv3': {
+    c: [['删除向量','Puffin 存 roaring bitmap，行级删除免重写文件'],['行谱系','每条记录带行 ID 与最后更新序号，支撑增量处理'],['半结构化类型','VARIANT 免每次查询解析 JSON 字符串']],
+    p: []
+  },
+  'softdata:ducklake': {
+    c: [['SQL 目录','快照、模式与文件清单存进关系库'],['数据内联','小批量数据直接写目录，减少小文件'],['桶分区','高基数列按 hash 分桶做裁剪']],
+    p: []
+  },
+  'softdata:opencatalog': {
+    c: [['REST 目录','一套 API 供 Spark、Flink、Trino、DuckDB 接入'],['凭证下发','目录按请求方身份发放短期存储凭据'],['目录联邦','外部目录挂进来，数据不搬迁']],
+    p: []
+  },
+  'softdata:agentmem': {
+    c: [['事实抽取','从对话抽稳定偏好与结论，去噪后再存'],['分层淘汰','短期窗口滑动，长期按重要度保留'],['按需装载','先检索再注入，控制 Token 预算']],
+    p: []
+  },
+  'softdata:hybridret': {
+    c: [['双路召回','BM25 保专名与 ID，向量保语义相近'],['重排','交叉编码器对候选做精排'],['过滤前置','租户、时间与权限在召回阶段就生效']],
+    p: []
+  },
+  'softdata:dra': {
+    c: [['设备建模','ResourceSlice 声明显存、型号与互连'],['按需声明','ResourceClaim 精确到分区与拓扑'],['共享与分区','MPS、MIG 与时间片由驱动协商']],
+    p: []
+  },
+  'softdata:infergw': {
+    c: [['端点选择','EPP 读 vLLM 指标挑副本'],['前缀亲和','同前缀请求落到 KV 缓存命中的 Pod'],['熔断限流','按租户与模型设并发与排队上限']],
+    p: []
+  },
+  'softdata:confcontainer': {
+    c: [['机密 VM','Kata 拉起 TDX / SEV-SNP 域，宿主不可读'],['远程证明','度量值比对通过才释放镜像密钥'],['GPU 机密计算','H100 机密模式把保护延伸到显存']],
+    p: []
+  },
+  'softdata:kueue': {
+    c: [['配额准入','ClusterQueue 配额够且整组资源可同时预留才放行'],['公平份额','空闲配额可在 Cohort 内借用'],['容量感知','CapacityBuffer 等节点真正就绪再准入']],
+    p: []
+  },
   'physical:tof': {
     c: [['dToF','单光子直接计时，远距低功耗'],['iToF','相位差间接测距，高分辨率'],['结构光','编码光斑，近距离高精度']],
     p: [['Azure Kinect SDK','open','微软深度相机SDK，含点云与骨骼','https://github.com/microsoft/Azure-Kinect-Sensor-SDK','dToF'],['Orbbec SDK','open','奥比中光3D相机SDK，结构光与iToF','https://github.com/orbbec/OrbbecSDK','结构光'],['pmdtechnologies','closed','车规级ToF芯片与模组','','dToF'],['舜宇光学','closed','ToF与结构光光学模组','','iToF']]
@@ -2662,12 +2781,15 @@ const OVERVIEW_LAYERS = [
     {name:'数据采集',desc:'结构化/非结构化/流式数据接入',techs:['CDC','爬虫','流式采集','埋点']},
     {name:'存储计算',desc:'数仓/数据湖/湖仓一体，批流一体',techs:['数据仓库','数据湖','湖仓一体','实时数仓']},
     {name:'治理质量',desc:'元数据/血缘/质量/分级分类',techs:['元数据','数据血缘','数据质量','分级分类']},
-    {name:'数据智能',desc:'特征工程/隐私计算/合成数据',techs:['特征工程','隐私计算','合成数据','数据集']}
+    {name:'数据智能',desc:'特征工程/隐私计算/合成数据',techs:['特征工程','隐私计算','合成数据','数据集']},
+    {name:'语义层',desc:'指标与维度一次定义，BI 与 Agent 共用同一口径',techs:['Semantic Layer','Metric Views','MCP','NL2SQL']},
+    {name:'Agent 记忆',desc:'短期、长期与工作区分层，压缩加检索替代长上下文',techs:['长期记忆','混合检索','Rerank','上下文压缩']}
   ]},
   {num:'L4',name:'基础软件',color:'l4',modules:[
     {name:'系统软件',desc:'操作系统/虚拟化/容器云原生底座',techs:['Linux','容器','Kubernetes','虚拟机']},
     {name:'数据中间件',desc:'关系/NoSQL/向量库与消息缓存',techs:['关系库','NoSQL','向量数据库','缓存','消息队列']},
-    {name:'计算框架',desc:'分布式计算/调度/存储引擎',techs:['Spark/Flink','任务调度','分布式存储','高性能计算']}
+    {name:'计算框架',desc:'分布式计算/调度/存储引擎',techs:['Spark/Flink','任务调度','分布式存储','高性能计算']},
+    {name:'AI 运行时',desc:'DRA 设备调度、推理网关与机密容器，K8s 承载训练与推理',techs:['DRA','InferencePool','EPP','CoCo','Kueue']}
   ]},
   {num:'L3',name:'硬件与算力',color:'l3',modules:[
     {name:'计算芯片',desc:'通用/加速/专用计算芯片矩阵',techs:['CPU','GPU','NPU/ASIC','FPGA']},
