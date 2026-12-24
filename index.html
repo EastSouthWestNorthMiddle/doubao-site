@@ -695,19 +695,22 @@ const ARCH_DATA = {
           ]}
         ]},
         {name:'AI加速芯片', modules:[
-          {id:'gpu',name:'GPU通用计算',desc:'NVIDIA/AMD，训练与推理主力',license:'closed',maturity:'mature',products:[
-            {name:'NVIDIA B200/H200',type:'closed',desc:'当前最强AI训练GPU'},
-            {name:'AMD MI300X',type:'closed',desc:'AMD AI GPU，ROCm生态'},
+          {id:'gpu',name:'GPU通用计算',desc:'NVIDIA/AMD，训练与推理主力；2026 年进入 Vera Rubin / MI400 代际',license:'closed',maturity:'hot',products:[
+            {name:'NVIDIA Vera Rubin NVL72',type:'closed',desc:'72 颗 Rubin GPU，单 GPU 288GB HBM4、50 PFLOPS NVFP4 稀疏；2026-08 量产出货',url:'https://www.insidedeeptech.com/nvidia-vera-rubin-nvl72-full-guide/'},
+            {name:'AMD Instinct MI455X',type:'closed',desc:'432GB HBM4（12 栈）；MI450X 为 288GB，Helios 整柜 72 颗',url:'https://ir.amd.com/news-events/press-releases/detail/1294/aai-2026-amd-delivers-full-stack-compute-for-the-agentic-ai-era'},
+            {name:'NVIDIA B200/H200',type:'closed',desc:'Blackwell 上代主力，2026 仍在交付'},
+            {name:'AMD MI300X',type:'closed',desc:'上代 AMD AI GPU，ROCm 生态'},
             {name:'摩尔线程MTT',type:'closed',desc:'国产GPU，京东云十万卡集群'},
             {name:'壁仞BR100',type:'closed',desc:'国产GPGPU'},
             {name:'沐曦MXC',type:'closed',desc:'国产GPU'}
           ]},
-          {id:'npu',name:'NPU/ASIC专用芯片',desc:'针对AI定制，能效比更高',license:'mixed',maturity:'growing',products:[
-            {name:'华为昇腾910C/950PR',type:'closed',desc:'国产NPU，910C达H100约60%性能'},
-            {name:'Google TPU v5/v6',type:'closed',desc:'Google专用AI芯片'},
-            {name:'寒武纪思元590',type:'closed',desc:'国产AI芯片，对标A100'},
-            {name:'中昊芯英"须臾"',type:'closed',desc:'第二代TPU，三维近存计算'},
-            {name:'Groq',type:'closed',desc:'美国推理专用芯片，超低延迟'}
+          {id:'npu',name:'NPU/ASIC专用芯片',desc:'针对 AI 定制，能效比更高；2026 年 TPU 与昇腾同步换代',license:'mixed',maturity:'hot',products:[
+            {name:'Google TPU v7 Ironwood',type:'closed',desc:'4,614 TFLOPS FP8、192GB HBM3E、7.37TB/s；9,216 卡 Pod 42.5 EFLOPS，2026-03-31 商用',url:'https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-google-tpu-things-to-know/'},
+            {name:'Google TPU 8t / 8i',type:'closed',desc:'2026-04-22 公布训推分化：8t 训练 9,600 卡，8i 推理 288GB HBM、Boardfly 1,152 卡；年内 GA 待核实',url:'https://aiwiki.ai/wiki/cloud_tpu'},
+            {name:'华为昇腾 950PR / 950DT',type:'closed',desc:'950PR 2026Q1、950DT 2026Q4；Atlas 950 满配 8,192 卡，当前商用配置 1,024 卡',url:'https://www.hiascend.com/zh/activities/dynamic-news/20260918-2'},
+            {name:'寒武纪思元590',type:'closed',desc:'国产 AI 芯片，对标 A100 级'},
+            {name:'中昊芯英须臾',type:'closed',desc:'第二代 TPU 架构，三维近存计算'},
+            {name:'Groq LPU',type:'closed',desc:'确定性低延迟推理；2026 年起以 Groq 3 LPX 机柜承接 decode'}
           ]},
           {id:'fpga',name:'FPGA',desc:'可编程逻辑，低延迟推理与原型验证',license:'closed',maturity:'mature',products:[
             {name:'Xilinx(AMD)',type:'closed',desc:'FPGA龙头'},
@@ -719,6 +722,18 @@ const ARCH_DATA = {
             {name:'地平线征程',type:'closed',desc:'国产车载AI芯片'},
             {name:'黑芝麻华山',type:'closed',desc:'国产自动驾驶芯片'},
             {name:'苹果A系列/M系列',type:'closed',desc:'Apple Neural Engine'}
+          ]}
+        ]},
+        {name:'柜级与训推分化', modules:[
+          {id:'rackscale',name:'柜级 AI 系统（Rack-Scale）',desc:'GPU、CPU、互连与液冷整柜出厂，采购与交付单位从单卡变为整柜',license:'mixed',maturity:'hot',products:[
+            {name:'NVIDIA Vera Rubin NVL72',type:'closed',desc:'72 GPU + 36 颗 Vera CPU，单柜 3.6 EFLOPS 级；NVL144 与 NVL72 是同一柜的两种计数口径',url:'https://gpuperhour.com/blog/nvidia-vera-rubin'},
+            {name:'AMD Helios',type:'closed',desc:'72 颗 MI455X + 18 颗 EPYC Venice，31TB HBM4、2.9 EFLOPS FP4（厂商口径）；2026Q4 由 Dell、HPE、联想、Supermicro 放量交付',url:'https://finance.sina.com.cn/jjxw/2026-11-04/doc-inixqaaz8046433.shtml'},
+            {name:'华为 Atlas 950 SuperPoD',type:'closed',desc:'满配 8,192 卡、160 柜、全光互联，2026Q4 上市',url:'https://www.huawei.com/cn/news/2025/9/hc-xu-keynote-speech'}
+          ]},
+          {id:'traininfersilicon',name:'训推专用芯片',desc:'预填充吃算力、解码吃带宽，两类专用硅分道，通用 GPU 不再一肩挑',license:'closed',maturity:'growing',products:[
+            {name:'Rubin CPX',type:'closed',desc:'为百万 token 上下文设计，128GB GDDR7、30 PFLOPS NVFP4；原定 2026 年底，已延期且无新日期',url:'https://nvidianews.nvidia.com/_gallery/download_pdf/68c044263d63320a35b99089/'},
+            {name:'Groq 3 LPX',type:'closed',desc:'GTC 2026 展示的低延迟解码机柜，英伟达转向 LPU 路线承接 decode'},
+            {name:'Google TPU 8i',type:'closed',desc:'纯推理 TPU，288GB HBM、384MB SRAM、Boardfly 拓扑 1,152 卡',url:'https://aiwiki.ai/wiki/cloud_tpu'}
           ]}
         ]}
       ]},
@@ -747,10 +762,10 @@ const ARCH_DATA = {
       ]},
       {id:'cluster', num:'3.3', title:'算力集群与超节点', desc:'从单机到万卡集群', color:'l3', groups:[
         {name:'集群架构', modules:[
-          {id:'supernode',name:'AI超节点',desc:'CPU+GPU+高速互联一体化',license:'mixed',maturity:'growing',products:[
-            {name:'NVIDIA GB200 NVL72',type:'closed',desc:'72 GPU超节点，当前性能标杆'},
-            {name:'华为昇腾384超节点',type:'closed',desc:'300PFLOPS BF16，接近GB200两倍'},
-            {name:'Atlas 950 SuperPoD',type:'closed',desc:'华为液冷超节点，单柜64 NPU'}
+          {id:'supernode',name:'AI超节点',desc:'CPU+GPU+高速互联一体化，2026 年整柜成为标准交付单位',license:'mixed',maturity:'hot',products:[
+            {name:'NVIDIA Vera Rubin NVL72',type:'closed',desc:'72 GPU + 36 CPU、NVLink 6；NVL144 更名为 NVL72，按双 die 封装计数',url:'https://www.insidedeeptech.com/nvidia-vera-rubin-nvl72-full-guide/'},
+            {name:'华为 Atlas 900 A3 SuperPoD',type:'closed',desc:'384 卡、300 PFLOPS BF16；截至 2026-07 已 750+ 套商用部署',url:'https://agidaily.cc/articles/atlas-950-superpod-waic-1024-npu-nvl144'},
+            {name:'华为 Atlas 950 SuperPoD',type:'closed',desc:'单柜 64 卡、满配 8,192 卡；2026-09 起上市，先供 1,024 卡配置',url:'https://i10x.ai/news/huawei-ascend-shipments-1-million-2026-atlas-950-superpod-1024-npus'}
           ]},
           {id:'topo',name:'互联拓扑',desc:'Fat-Tree/3D-Torus/Dragonfly',license:'open',maturity:'mature'},
           {id:'datacenter',name:'智算中心',desc:'万卡级AI算力基础设施',license:'mixed',maturity:'growing',products:[
@@ -765,6 +780,33 @@ const ARCH_DATA = {
           {id:'k8sai',name:'K8s AI调度',desc:'GPU调度与弹性训练',license:'open',maturity:'growing',products:[
             {name:'Kubeflow',type:'open',desc:'K8s上的ML平台',url:'https://github.com/kubeflow/kubeflow',install:'',stars:'14k+'},
             {name:'Volcano',type:'open',desc:'云原生批量计算调度',url:'https://github.com/volcano-sh/volcano',install:'',stars:'3k+'}
+          ]}
+        ]},
+        {name:'超节点形态（2026 代际）', modules:[
+          {id:'gpusuperpod',name:'GPU 超节点（NVL72 类）',desc:'单柜 72 颗 GPU，NVLink 域内共享内存语义，训练与推理按柜扩容',license:'closed',maturity:'hot',products:[
+            {name:'Vera Rubin NVL72',type:'closed',desc:'72 GPU + 36 CPU，NVLink 6 每 GPU 3.6TB/s；单 GPU 288GB HBM4',url:'https://www.insidedeeptech.com/nvidia-vera-rubin-nvl72-full-guide/'},
+            {name:'GB300 NVL72',type:'closed',desc:'Blackwell Ultra 代整柜，2026 年仍在大规模交付'},
+            {name:'Rubin Ultra NVL144（Kyber）',type:'closed',desc:'2027H2 路线，144 封装、800V 直流；Kyber 延至 2028 属报道，待核实'}
+          ]},
+          {id:'opensuperpod',name:'开放机架超节点（Helios 类）',desc:'开放机架与以太/UALink 组网，72 卡整柜可由多家 OEM 交付',license:'mixed',maturity:'growing',products:[
+            {name:'AMD Helios',type:'closed',desc:'72 MI455X + 18 Venice，260TB/s scale-up、43TB/s scale-out、31TB HBM4',url:'https://www.innoparkit.com/dell-poweredge-m8825-amd-helios-rack-72-mi455x-gpus-november-25-2026'},
+            {name:'Dell AI Factory（M8825 + Helios）',type:'closed',desc:'风冷 512 核 CPU 服务器与液冷 Helios 整柜同栈交付',url:'https://www.innoparkit.com/dell-poweredge-m8825-amd-helios-rack-72-mi455x-gpus-november-25-2026'},
+            {name:'UALink',type:'open',desc:'开放 scale-up 互连规范，对标 NVLink 的厂商联盟路线',url:'https://www.ualink.net/'}
+          ]},
+          {id:'npusuperpod',name:'NPU 超节点（Atlas 950/960E）',desc:'自研总线把 NPU 拼成单台逻辑机，单柜 64 卡起、满配跨 160 柜',license:'closed',maturity:'hot',products:[
+            {name:'Atlas 950 SuperPoD',type:'closed',desc:'满配 8,192 张 950DT、8 EFLOPS FP8、1,152TB、16.3PB/s，全光互联',url:'https://www.huawei.com/cn/news/2025/9/hc-xu-keynote-speech'},
+            {name:'Atlas 850E',type:'closed',desc:'风冷超节点，单层 32/64/96 卡，双层组网扩至 768',url:'https://www.hiascend.com/zh/activities/dynamic-news/20260918-2'},
+            {name:'Atlas 960E SuperPoD',type:'closed',desc:'首个 NPO 光互联超节点，单节点 4,096 卡、8 EFLOPS FP8、1PB HBM',url:'https://www.huawei.com/en/news/2026/9/hc-wang-keynote'}
+          ]},
+          {id:'supercluster',name:'Scale-across 超级集群',desc:'多个超节点用光互联拼成十万卡级集群，跨机房 Scale-across',license:'mixed',maturity:'growing',products:[
+            {name:'Atlas 950 SuperCluster',type:'closed',desc:'64 个满配 SuperPoD，超 52 万颗 950DT、FP8 524 EFLOPS',url:'https://agidaily.cc/articles/atlas-950-superpod-waic-1024-npu-nvl144'},
+            {name:'NVIDIA NVL576',type:'closed',desc:'8 柜 576 GPU、两级 NVLink，2027 路线'},
+            {name:'Google Ironwood Pod',type:'closed',desc:'9,216 卡单域、42.5 EFLOPS FP8，ICI 9.6Tb/s',url:'https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-google-tpu-things-to-know/'}
+          ]},
+          {id:'podreliability',name:'超节点可靠性指标',desc:'故障域随规模放大，MTBF、RTT 与光模块功耗成为一级工程指标',license:'mixed',maturity:'growing',products:[
+            {name:'千卡 MTBF 300 小时',type:'closed',desc:'Atlas 950 称千卡 MTBF 约 300 小时，领先业界 25% 以上',url:'https://www.hiascend.com/zh/activities/dynamic-news/20260918-2'},
+            {name:'3 微秒 RTT',type:'closed',desc:'昇腾 950DT 单卡互联 2TB/s，超节点内往返时延 3μs',url:'https://agidaily.cc/articles/atlas-950-superpod-waic-1024-npu-nvl144'},
+            {name:'灵衢 LPO 光模块',type:'closed',desc:'线性直驱省去 DSP，4,000+ 光模块少用约 4 万瓦',url:'https://www.hiascend.com/zh/activities/dynamic-news/20260918-2'}
           ]}
         ]}
       ]},
@@ -1624,7 +1666,7 @@ const ARCH_DATA = {
       {id:'ux', num:'10.1', title:'用户交互与体验', desc:'人机交互的未来', color:'l10', groups:[
         {name:'交互方式', modules:[
           {id:'gui',name:'图形界面(GUI)',desc:'传统键鼠触控交互',license:'open',maturity:'mature'},
-          {id:'voice',name:'语音交互',desc:'远场语音/对话式AI',license:'mixed',maturity:'growing'},
+          {id:'voice',name:'语音交互',desc:'全双工实时语音，边说边听边思考；轮询式对话被持续交互替代',license:'mixed',maturity:'hot'},
           {id:'gesture',name:'手势/眼神交互',desc:'无接触自然交互',license:'mixed',maturity:'emerging'},
           {id:'bciux',name:'脑机接口交互',desc:'意念控制',license:'mixed',maturity:'emerging'},
           {id:'xr',name:'AR/VR/MR空间交互',desc:'空间计算与沉浸式',license:'mixed',maturity:'growing'},
@@ -1635,6 +1677,19 @@ const ARCH_DATA = {
             {name:'Browser Use',type:'open',desc:'MIT浏览器智能体框架，GitHub约12万星',url:'https://github.com/browser-use/browser-use',stars:'120k+'},
             {name:'Stagehand',type:'open',desc:'Browserbase出品，act/observe/extract三原语，MIT',url:'https://github.com/browserbase/stagehand',stars:'26k+'},
             {name:'Computer Use',type:'closed',desc:'Anthropic屏幕感知与鼠标键盘操作能力'}
+          ]}
+        ]},
+        {name:'实时与随身交互（2026）', modules:[
+          {id:'fullduplex',name:'全双工实时语音',desc:'模型持续接收音视频并同时输出，边听边看边说边调工具',license:'mixed',maturity:'hot',products:[
+            {name:'GPT-Live',type:'closed',desc:'2026-07 上线 ChatGPT Voice，全双工 + 后台委派 GPT-5.5，音频加 SynthID 水印'},
+            {name:'MiniCPM-o 5.5',type:'mixed',desc:'350 亿总参/30 亿激活，端侧内存 7.58GiB、决策延迟 P95 0.88 秒，后续开源',url:'http://m.toutiao.com/group/7722435458285748751/'},
+            {name:'MOSS-Live',type:'open',desc:'开源全双工实时交互系统，前后台分工与选择性注意',url:'http://www.shturl.cc/372aa846e496d3daf928bb0f75cd7992'}
+          ]},
+          {id:'aiglasses',name:'AI 眼镜',desc:'无屏为主、显示为辅的随身多模态入口，2026 上半年全球出货 420 万台',license:'mixed',maturity:'hot',products:[
+            {name:'Ray-Ban Meta / Meta Glasses',type:'closed',desc:'2026H1 全球 AI 眼镜份额 81.3%（Omdia），无屏机型占 96%',url:'https://m.jiemian.com/article/15145795.html'},
+            {name:'夸克 AI 眼镜 G1/S1',type:'closed',desc:'千问大模型 + 高德 + 支付宝进眼镜，2025-11 发布'},
+            {name:'Rokid Glasses',type:'mixed',desc:'光波导显示，2026H1 AR&AI 细分份额 41%',url:'https://www.vrtuoluo.cn/546049.html'},
+            {name:'雷鸟 iO+ / XREAL AURA',type:'closed',desc:'LEDoS 与 OLEDoS 双路线；2026 中国 AR 品牌出货 102 万台',url:'http://www.cnstock.com/commonDetail/845101'}
           ]}
         ]},
         {name:'数字人', modules:[
@@ -2831,7 +2886,9 @@ const OVERVIEW_LAYERS = [
     {name:'数字人',desc:'虚拟形象与数字分身，实时表情驱动',techs:['数字人','虚拟形象','表情驱动','TTS对口型']},
     {name:'脑机接口',desc:'非侵入EEG意图解码，前沿交互方向',techs:['EEG','BCI','意图解码','神经接口']},
     {name:'多模态融合',desc:'视觉/语音/手势多输入协同与情境感知',techs:['多模态输入','情境感知','融合交互','眼动追踪']},
-    {name:'GUI Agent',desc:'看屏点击的计算机使用智能体，跨桌面与浏览器',techs:['UI-TARS','Browser Use','Computer Use','屏幕定位']}
+    {name:'GUI Agent',desc:'看屏点击的计算机使用智能体，跨桌面与浏览器',techs:['UI-TARS','Browser Use','Computer Use','屏幕定位']},
+    {name:'全双工实时语音',desc:'边说边听边思考，语音从轮询转向持续交互',techs:['GPT-Live','MiniCPM-o 5.5','MOSS-Live','端云分工']},
+    {name:'AI 眼镜',desc:'随身多模态入口，2026H1 全球出货 420 万台',techs:['Ray-Ban Meta','夸克 S1','Rokid','光波导']}
   ]},
   {num:'L9',name:'业务应用层',color:'l9',modules:[
     {name:'行业纵深',desc:'医疗/制造/能源/金融/教育/农业场景落地',techs:['智慧医疗','智能制造','智慧能源','智慧金融','智慧教育']},
@@ -2877,6 +2934,8 @@ const OVERVIEW_LAYERS = [
   ]},
   {num:'L3',name:'硬件与算力',color:'l3',modules:[
     {name:'计算芯片',desc:'通用/加速/专用计算芯片矩阵',techs:['CPU','GPU','NPU/ASIC','FPGA']},
+    {name:'柜级 AI 系统（Rack-Scale）',desc:'整柜出厂交付，采购单位从单卡变整柜',techs:['NVL72','Helios','2.9 EFLOPS','液冷整柜']},
+    {name:'训推专用芯片',desc:'预填充与解码分化，长上下文与低延迟各用专用硅',techs:['Rubin CPX','Groq 3 LPX','TPU 8i','LPU']},
     {name:'存储与内存',desc:'高带宽内存与新型存储互连',techs:['HBM','SSD','CXL','内存池化']},
     {name:'内存墙突破',desc:'HBM4 / HBF / PIM 从带宽与容量两端破墙',techs:['HBM4E','HBF','PIM','CXL 4.0']},
     {name:'算力系统',desc:'超节点/集群/液冷/算电协同',techs:['AI超节点','智算集群','液冷','光互连','算电协同']},
