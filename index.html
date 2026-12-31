@@ -583,19 +583,24 @@ const ARCH_DATA = {
     layers: [
       {id:'access', num:'2.1', title:'接入网与无线通信', desc:'设备到网络的第一跳', color:'l2', groups:[
         {name:'蜂窝通信', modules:[
-          {id:'5g',name:'5G/5G-Advanced',desc:'高速低延迟，工业互联网与车联网基础',license:'mixed',maturity:'mature',products:[
+          {id:'5g',name:'5G/5G-Advanced',desc:'Rel-20 是 5G 最后一个大版本，功能冻结 2027 年初；Rel-21 起与 6G 同包定标',license:'mixed',maturity:'mature',products:[
             {name:'srsRAN',type:'open',desc:'开源5G RAN软件栈',url:'https://github.com/srsran/srsRAN_Project',install:'',stars:'3k+'},
             {name:'OpenAirInterface',type:'open',desc:'开源4G/5G协议栈',url:'https://gitlab.eurecom.fr/oai/openairinterface5g',install:'',stars:''},
             {name:'华为/中兴/爱立信',type:'closed',desc:'5G设备主流厂商'}
           ]},
-          {id:'6g',name:'6G预研',desc:'太赫兹/智能超表面，2030年商用',license:'mixed',maturity:'emerging'},
-          {id:'sat',name:'卫星通信',desc:'低轨卫星星座，全球覆盖',license:'mixed',maturity:'growing',products:[
+          {id:'6g',name:'6G 标准化（Rel-21）',desc:'Rel-21 是首个 6G 规范版本：Stage-1 冻结 2027-03、Stage-3 2028-12、ASN.1 2029-03',license:'mixed',maturity:'emerging',products:[
+            {name:'3GPP Rel-21 时间表',type:'open',desc:'2026-06 TSGs#112 定版：5G-Adv 与 6G 同包审批，Stage-1 2027-03、Stage-2 2028-06、Stage-3 2028-12',url:'https://www.3gpp.org/specifications-technologies/releases/release-21',cap:'标准节奏'},
+            {name:'6G RAN 迁移（MRSS / Option 1）',type:'open',desc:'RAN#114 增补 Option 1：可复用存量 5G NR 站址迁移到 6G，与多制式频谱共享 MRSS 并行',url:'https://www.3gpp.org/news-events/3gpp-news/boston-news3',cap:'标准节奏'},
+            {name:'ITU IMT-2030 提交',type:'open',desc:'ITU 2027-02-10 日内瓦研讨会受理提案意向，最终提交截止 2029-02',url:'https://www.3gpp.org/ftp/Information/Highlights/3GPP_Highlights_Issue_13_WEB_Single.pdf',cap:'国际对标'}
+          ]},
+          {id:'sat',name:'卫星通信',desc:'LEO 直连手机与卫星宽带双路径；截至 2026-06 全球 283 项运营商合作、64 家已商用',license:'mixed',maturity:'growing',products:[
+            {name:'Starlink Mobile（直连手机）',type:'closed',desc:'卫星载 4G 基站复用 IMT 频谱，18 国已商用；FCC 2026-10 批准二代至多 15,000 颗',url:'https://www.ookla.com/s/media/2026/12/ookla-starlink-mobile-technical-report-december-2026.pdf',cap:'直连手机'},
             {name:'Starlink',type:'closed',desc:'SpaceX低轨卫星互联网'},
             {name:'银河航天/中国星网',type:'closed',desc:'国产低轨卫星'}
           ]}
         ]},
         {name:'短距离无线', modules:[
-          {id:'wifi',name:'WiFi 7',desc:'320MHz带宽，4096-QAM，高密场景',license:'mixed',maturity:'growing',products:[
+          {id:'wifi',name:'WiFi 7',desc:'320MHz 带宽、4096-QAM、MLO，2026 年旗舰终端标配；下一代见「无线新代际」',license:'mixed',maturity:'growing',products:[
             {name:'hostap',type:'open',desc:'开源WiFi接入点软件',url:'https://w1.fi/hostapd/',install:'',stars:''},
             {name:'高通/博通/联发科',type:'closed',desc:'WiFi芯片厂商'}
           ]},
@@ -609,6 +614,26 @@ const ARCH_DATA = {
           {id:'nbiot',name:'NB-IoT',desc:'窄带物联网，低功耗广覆盖',license:'closed',maturity:'mature'},
           {id:'zigbee',name:'Zigbee/Thread/Matter',desc:'智能家居标准协议',license:'open',maturity:'mature',products:[
             {name:'Matter',type:'open',desc:'CSA智能家居统一标准',url:'https://github.com/project-chip/connectedhomeip',install:'',stars:'3k+'}
+          ]}
+        ]},
+        {name:'无线新代际（2026-2028）', modules:[
+          {id:'wifi8',name:'Wi-Fi 8（802.11bn UHR）',desc:'不拼峰值速率而拼可靠性：目标吞吐 +25%、时延 -25%，多 AP 协同与 NPCA 为核心',license:'mixed',maturity:'growing',caps:[
+            {n:'多AP协同',d:'Co-BF / Co-TDMA / Co-rTWT：多个 AP 在时间、频率、功率上协同占用同一 TXOP'},
+            {n:'可靠性指标',d:'95% 分位时延与 MPDU 丢失率各降 25%，MAC 吞吐增 25%'},
+            {n:'频谱利用',d:'NPCA 允许主信道被 OBSS 占用时临时借用非主信道'}
+          ],products:[
+            {name:'IEEE P802.11bn D2.0',type:'open',desc:'2026-09 工作组信函投票通过（76.5%），最终工作组批准预计 2028-03，产品约 2028 年上市',url:'https://techblog.comsoc.org/category/ieee-802-11bn/',cap:'标准化进度'},
+            {name:'Broadcom + Intel 互操作演示',type:'closed',desc:'2026-10-27 伦敦跨厂商互通演示，频谱效率、聚合吞吐与时延改善；属工程演示，非 Wi-Fi 联盟认证',url:'https://techblog.comsoc.org/category/wifi-8/',cap:'芯片与设备'},
+            {name:'MaxLinear Wi-Fi 8 方案',type:'closed',desc:'面向运营商网关：Co-TDMA、Co-rTWT、NPCA 可兼容存量终端，mesh 场景收益最大',url:'https://www.maxlinear.com/news/white-papers/2026/wi-fi-8-for-broadband-service-providers-0756d1e422227831fd4a1396820288f8',cap:'芯片与设备'}
+          ]},
+          {id:'nrntn',name:'手机直连卫星（D2D / NR-NTN）',desc:'卫星从专用终端走向存量手机：IMT 频谱专有 D2D 与 3GPP NTN 标准两条路线并行',license:'mixed',maturity:'growing',caps:[
+            {n:'标准 NTN',d:'Rel-17 引入、Rel-18 扩展 NR-NTN；ITU-R M.2177 认定 3GPP 卫星接口为 IMT-2020 组成'},
+            {n:'专有 D2D',d:'卫星当 4G 基站、复用运营商 IMT 频谱，存量 4G 手机可直连'}
+          ],products:[
+            {name:'ITU-R M.2177',type:'open',desc:'2026-02 通过，认定 3GPP NR-NTN 与 IoT-NTN 为 IMT-2020 卫星组件无线接口',url:'https://techblog.comsoc.org/2026/12/30/2026-year-in-review-satellite-direct-to-device-d2d-non-terrestrial-networks-ntn-and-telecom-convergence/',cap:'标准 NTN'},
+            {name:'Iridium NTN Direct',type:'closed',desc:'2026-11-17 激活的 3GPP 标准 NB-IoT/NTN 商用服务，Nordic nRF9151 模块 2027-01 提供固件',url:'https://techblog.comsoc.org/2026/12/30/2026-year-in-review-satellite-direct-to-device-d2d-non-terrestrial-networks-ntn-and-telecom-convergence/',cap:'标准 NTN'},
+            {name:'Starlink Mobile',type:'closed',desc:'卫星载 4G 基站；截至 2026-06 有 99 项运营商合作，FCC 2026-10 批准二代系统至多 15,000 颗',url:'https://www.ookla.com/s/media/2026/12/ookla-starlink-mobile-technical-report-december-2026.pdf',cap:'专有 D2D'},
+            {name:'AST SpaceMobile',type:'closed',desc:'2026-11 有 12 颗 BlueBird 在轨工作高度，全球 44 项运营商合作',url:'https://www.ookla.com/s/media/2026/12/ookla-starlink-mobile-technical-report-december-2026.pdf',cap:'专有 D2D'}
           ]}
         ]}
       ]},
@@ -819,12 +844,67 @@ const ARCH_DATA = {
           ]}
         ]},
         {name:'散热系统', modules:[
-          {id:'liquid',name:'液冷',desc:'冷板式/浸没式/喷淋式',license:'mixed',maturity:'growing',products:[
+          {id:'liquid',name:'液冷（总览）',desc:'冷板式占 2025 年国内液冷市场 93.5%，冷板/CDU/快接头合计近八成价值；细分见 D2C、CDU、浸没三卡',license:'mixed',maturity:'growing',products:[
             {name:'HiAM2.0铠甲冷板',type:'closed',desc:'华为Atlas液冷方案'},
             {name:'浸没式液冷',type:'mixed',desc:'单相/两相浸没，PUE<1.1'}
           ]},
           {id:'air',name:'风冷',desc:'传统散热，VCE相变方案免改造',license:'mixed',maturity:'mature'},
-          {id:'pue',name:'PUE优化',desc:'数据中心能效指标，目标<1.2',license:'open',maturity:'mature'}
+          {id:'pue',name:'PUE/WUE 优化',desc:'国内新建智算中心要求 PUE 低于 1.25；45℃ 高温液冷主要改善 WUE 而非 PUE',license:'open',maturity:'mature'}
+        ]},
+        {name:'供电架构代际（2026-2027）', modules:[
+          {id:'hvdc800',name:'800 VDC 供电架构',desc:'13.8kV 交流直转 800V 直流，2027 年随 Kyber 整柜量产，支撑 1MW 级机架',license:'mixed',maturity:'hot',caps:[
+            {n:'电网到机房',d:'单级 AC/DC，省去 UPS 与服务器 PSU 的多级变换'},
+            {n:'母线与铜耗',d:'同截面导体多传 85% 功率，铜用量降 45%，端到端效率 +5%'},
+            {n:'混合过渡',d:'800VDC 电源机架 2026H2 上市，可直接接入既有交流配电'}
+          ],products:[
+            {name:'NVIDIA 800 VDC 架构',type:'closed',desc:'维护成本 -70%，2027 与 Kyber 同步量产，目标 TCO 降 30%',url:'https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-Generation-of-ai-factories',cap:'电网到机房'},
+            {name:'OCP 白皮书 / LVDC SST 规范 v0.3',type:'open',desc:'NVIDIA 与 Google、微软 2026-03 发白皮书、2026-07 发 SST 规范 v0.3，80 多家设备商据此开发',url:'https://blogs.nvidia.cn/blog/800-vdc-power-architecture-ai-factory/',cap:'母线与铜耗'},
+            {name:'Row Power Center 整列电源中心',type:'closed',desc:'架空 800VDC 母线，单列供 2MW，2027 年推出',url:'https://blogs.nvidia.cn/blog/800-vdc-power-architecture-ai-factory/',cap:'母线与铜耗'}
+          ]},
+          {id:'sst',name:'固态变压器（SST）',desc:'中压一步变 800VDC，把变压器、低压配电与 UPS 合并进一个柜子',license:'mixed',maturity:'emerging',caps:[
+            {n:'中压直转',d:'10kV 至 34.5kV 输入直接输出 800VDC'},
+            {n:'空间与效率',d:'单柜 1MW 占地 1 平方米，比传统方案省 50% 面积，效率 98.5%'},
+            {n:'合规认证',d:'中国已出首个试验标准，UL 于 2026-12 发出首张 SST 认证'}
+          ],products:[
+            {name:'Envision 乌兰察布 Galaxy',type:'closed',desc:'10kV 直转 800VDC，首期 5MW（2 台 SST）已带真实 GPU 负载，园区规划 3GW',url:'https://wayneresearch.com/research/solid-state-transformers-800-vdc/',cap:'中压直转'},
+            {name:'Chindata（秦淮数据）+ Delta',type:'closed',desc:'北京周边 AI 园区 2026-07 投运，单电源柜 1MW、占地 1 平方米，园区 IT 容量近 500MW',url:'https://wayneresearch.com/research/solid-state-transformers-800-vdc/',cap:'空间与效率'},
+            {name:'ABB Infinitus / 西门子联合方案',type:'closed',desc:'ABB 2026-09 发布直流供电产品组合；西门子与 Reinhausen 联合开发最高 36kV 输入的 800VDC SST',url:'https://wayneresearch.com/research/solid-state-transformers-800-vdc/',cap:'中压直转'}
+          ]},
+          {id:'ganpdb',name:'机柜内电源板（GaN / SiC）',desc:'800V 直降 6V，取消 48V 中间母线，电源分配板 PDB 取代传统 IBC',license:'closed',maturity:'growing',caps:[
+            {n:'单级降压',d:'16 颗 GaNFast 组成 800V 至 6V 电源分配板，直接对接 VRM'},
+            {n:'功率密度',d:'峰值效率 97.5%、开关频率 1MHz、功率密度 2100W/in3'},
+            {n:'器件分工',d:'SiC 守机房侧灰区，GaN 渗透机柜内白区'}
+          ],products:[
+            {name:'Navitas GaNFast + MGX',type:'closed',desc:'2026-06 嵌入 NVIDIA 800VDC 架构，单 MW GaN 用量由约 1.04 万颗升至约 2.08 万颗',url:'https://mkt.ciccwm.com/cc-content/detail/cms_66f132e515204e44b3703941512e1ead?channel=db',cap:'单级降压'},
+            {name:'SiC/GaN 器件路线',type:'closed',desc:'高压架构 2026 为落地元年：SiC 统领机房侧，GaN 在机柜内大规模渗透',url:'https://mkt.ciccwm.com/cc-content/detail/cms_66f132e515204e44b3703941512e1ead?channel=db',cap:'器件分工'}
+          ]}
+        ]},
+        {name:'液冷体系（D2C / CDU / 浸没）', modules:[
+          {id:'d2c',name:'冷板式液冷（D2C）',desc:'芯片级冷板 + 45℃ 温水回路，GPU 整柜从可选配置变平台标配',license:'mixed',maturity:'hot',caps:[
+            {n:'高温液冷',d:'Rubin 供液 45℃，计算托盘取消风扇，100% 液冷'},
+            {n:'价值构成',d:'GB300 中冷板约 34%、CDU 约 28%、快接头约 15%，合计近八成'},
+            {n:'渗透率',d:'AI 芯片液冷 2025 约 33%，2026 约 53%，2027 近 60%'}
+          ],products:[
+            {name:'Vera Rubin NVL72 全液冷托盘',type:'closed',desc:'计算托盘取消风扇、100% 液冷，供液 45℃；交换托盘与 CPO 交换机同样全液冷',url:'https://pdf.dfcfw.com/pdf/H3_AP202612171832831906_1.pdf',cap:'高温液冷'},
+            {name:'GB300 NVL72 液冷方案',type:'closed',desc:'整柜最高约 142kW，液冷渗透约九成，冷板、CDU、快接头合计占近八成价值',url:'https://pdf.dfcfw.com/pdf/H3_AP202612171832831906_1.pdf',cap:'价值构成'},
+            {name:'TrendForce 液冷渗透率',type:'closed',desc:'AI 芯片液冷占比 2025 约 33%、2026 约 53%、2027 近 60%；谷歌 AI 服务器液冷已超 80%',url:'https://www.dcmarketinsights.com/news/liquid-cooling-adds-about-us800k-per-mw-of-ai-load-schneider-doubles-its-italian-cdu-output-in-january',cap:'渗透率'}
+          ]},
+          {id:'cdu',name:'CDU 与二次侧',desc:'液冷的中枢与成本大头：一次侧排热、二次侧贴近芯片，价值量约三七开',license:'mixed',maturity:'hot',caps:[
+            {n:'大功率化',d:'主流 CDU 至 2.3MW，Rubin 采用 2N 配置'},
+            {n:'价值量',d:'一次侧占 25%-30%，二次侧 70%-75%，CDU 占二次侧 30%-50%'},
+            {n:'水质与漏液',d:'CDU 是化学边界，工艺侧氯离子要求低于 5ppm；漏液检测约 3.2 万美元/MW'}
+          ],products:[
+            {name:'Schneider Conselve CDU 产线',type:'closed',desc:'2027-01 起意大利工厂 CDU 产能翻倍；2026-12 与威立雅合作提供冷却液品质服务',url:'https://www.dcmarketinsights.com/news/liquid-cooling-adds-about-us800k-per-mw-of-ai-load-schneider-doubles-its-italian-cdu-output-in-january',cap:'大功率化'},
+            {name:'D2C 单 MW 硬件成本',type:'closed',desc:'冷板 26.1 万、CDU 35.6 万、歧管与软管 18.7 万美元，合计约 80.4 万美元/MW',url:'https://www.dcmarketinsights.com/news/liquid-cooling-adds-about-us800k-per-mw-of-ai-load-schneider-doubles-its-italian-cdu-output-in-january',cap:'价值量'},
+            {name:'国产 CDU / 快接头',type:'closed',desc:'柜外 CDU、管路与冷源多由业主直采，国内厂商在 CDU、循环泵、快接头、歧管逐步放量',url:'https://pdf.dfcfw.com/pdf/H3_AP202612171832831906_1.pdf',cap:'大功率化'}
+          ]},
+          {id:'immersion',name:'浸没与相变液冷',desc:'整机浸入绝缘冷却液，单柜可做到 640 卡级超高密度',license:'mixed',maturity:'growing',caps:[
+            {n:'单相/相变',d:'相变换热效率更高，PUE 可低于 1.1'},
+            {n:'整机柜能力',d:'曙光 scaleX640 单柜 640 卡采用浸没相变液冷'}
+          ],products:[
+            {name:'曙光 scaleX640',type:'closed',desc:'单柜 640 卡、浸没相变液冷，面向超节点级部署',url:'https://pdf.dfcfw.com/pdf/H3_AP202612171832831906_1.pdf',cap:'整机柜能力'},
+            {name:'AFCOM 2026 采用率',type:'closed',desc:'36% 已部署液冷、另有 28% 计划 12-24 个月内上线；平均机柜密度 27kW，同比 +70%',url:'https://cdn.ymaws.com/afcom.com/resource/resmgr/resource_center/whitepapers/afcom_stateofdatacenter26_ex.pdf',cap:'单相/相变'}
+          ]}
         ]}
       ]},
       {id:'pkg', num:'3.5', title:'先进封装与Scale-up互连', desc:'单芯片到超节点的物理互联底座，向上支撑3.3超节点、向下承接3.1芯片与3.2 HBM', color:'l3', groups:[
@@ -1233,7 +1313,7 @@ const ARCH_DATA = {
       ]},
       {id:'inference', num:'6.3', title:'推理优化技术', desc:'让模型更快更便宜', color:'l6', groups:[
         {name:'模型压缩', modules:[
-          {id:'quant',name:'模型量化',desc:'INT4/INT8/GPTQ/AWQ，降低显存',license:'open',maturity:'hot',products:[
+          {id:'quant',name:'模型量化',desc:'INT4/INT8/GPTQ/AWQ 降低显存；端侧以 INT4 为默认精度，需配合 QAT 兜住精度损失',license:'open',maturity:'hot',products:[
             {name:'AutoGPTQ',type:'open',desc:'GPTQ量化库',url:'https://github.com/AutoGPTQ/AutoGPTQ',install:'pip install auto-gptq',stars:'6k+'},
             {name:'AWQ',type:'open',desc:'激活感知权重量化',url:'https://github.com/mit-han-lab/llm-awq',install:'',stars:'3k+'},
             {name:'llama.cpp',type:'open',desc:'CPU端4-bit量化推理',url:'https://github.com/ggerganov/llama.cpp',install:'',stars:'70k+'}
@@ -1278,6 +1358,36 @@ const ARCH_DATA = {
             {name:'vLLM KV Offload',type:'open',desc:'v0.22 起原生多级卸载，CPU 主层 + 文件/对象存储二级',url:'https://docs.vllm.ai/en/latest/examples/disaggregated/lmcache/',install:'',stars:'',cap:'分级卸载'},
             {name:'Mooncake Store',type:'open',desc:'KVCache 分布式存储与传输一体',url:'https://github.com/kvcache-ai/Mooncake',install:'',stars:'',cap:'缓存共享'},
             {name:'3FS',type:'open',desc:'DeepSeek 开源并行文件系统，支撑 KVCache 与训练数据高吞吐',url:'https://github.com/deepseek-ai/3FS',install:'',stars:'',cap:'缓存共享'}
+          ]}
+        ]},
+        {name:'端侧推理与端云协同', modules:[
+          {id:'ondevice',name:'端侧模型与稀疏加载',desc:'3B 级常驻、20-30B 级按需加载，手机开始跑得动端侧 Agent',license:'mixed',maturity:'hot',caps:[
+            {n:'稀疏加载',d:'全量权重放 NAND，按 Prompt 只加载 1-4B 的 FFN 专家子集'},
+            {n:'参数分层',d:'1B 以下可穿戴与 IoT，1-9B 手机平板，7-30B AI PC，30-200B 高内存一体机'},
+            {n:'开源端侧',d:'LFM3 2B 级家族与 Qwen3.8-27B 均放开权重'}
+          ],products:[
+            {name:'Apple AFM 3 Core / Core Advanced',type:'closed',desc:'3B 稠密常驻 + 20B 稀疏：完整模型存 NAND，按用例加载部分 FFN 专家，DRAM 中只保留 1-4B 稠密子模型',url:'https://pdf.dfcfw.com/pdf/H3_AP202609271829935669_1.pdf',cap:'稀疏加载'},
+            {name:'Muse Glimmer 30B',type:'open',desc:'Meta 2026-08 开源端侧 Agent 模型：29.6B 稠密、原生 131K 上下文，4-bit K-Quant 后 17GB 可跑在 24GB 显存',url:'https://pdf.dfcfw.com/pdf/H3_AP202609271829935669_1.pdf',cap:'开源端侧'},
+            {name:'Liquid LFM3',type:'open',desc:'2B 级原生多模态家族（文本/视觉/语音/全模态），权重全开，面向手机、笔记本与机器人',url:'https://arxiv.org/pdf/2612.00514',cap:'开源端侧'},
+            {name:'Qwen3.8-27B',type:'open',desc:'2026-08-24 发布，Intelligence Index 与 300B 级头部模型的轻量版差距收窄至个位数',url:'https://pdf.dfcfw.com/pdf/H3_AP202609271829935669_1.pdf',cap:'参数分层'}
+          ]},
+          {id:'edgequant',name:'端侧量化与性能基线',desc:'INT4 成为端侧默认精度，国内已有可验收的首词时延与出词基线',license:'open',maturity:'growing',caps:[
+            {n:'首词时延',d:'1B 以下 INT4 不高于 1.2s / 1.8s / 2.5s（128 / 1024 / 4096 token）'},
+            {n:'出词速度',d:'1B 以下 INT4 不低于 20 tok/s，1-3B 不低于 12，3B 以上不低于 6'},
+            {n:'内存上限',d:'峰值不超过手机内存 90%，平均不超过 80%'}
+          ],products:[
+            {name:'T/TAF 327-2026',type:'open',desc:'电信终端产业协会《面向智能手机的端侧大语言模型技术要求》，规定 INT4/INT8 下首词、出词与内存基线',url:'http://taf.net.cn/upload/AssociationStandard/TTAF%20327%E2%80%942026%20%E9%9D%A2%E5%90%91%E6%99%BA%E8%83%BD%E6%89%8B%E6%9C%BA%E7%9A%84%E7%AB%AF%E4%BE%A7%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf',cap:'首词时延'},
+            {name:'DFlash 投机解码 + K-Quant',type:'closed',desc:'Muse Glimmer 30B 借此把 17GB 权重装进 24GB 显存，15 项基准平均损失 1.0% 与 0.2%',url:'https://pdf.dfcfw.com/pdf/H3_AP202609271829935669_1.pdf',cap:'出词速度'},
+            {name:'GENIE / MNN / MLC-LLM 算子库',type:'open',desc:'同一 4-bit 模型在手机 NPU 上 prefill 可达 CPU 数十倍，解码仍受内存带宽约束',url:'https://arxiv.org/pdf/2607.05475v2',cap:'出词速度'}
+          ]},
+          {id:'hybrid',name:'端云协同与混合推理',desc:'端侧做意图、隐私与实时，云侧接长上下文与重推理，按任务动态路由',license:'mixed',maturity:'growing',caps:[
+            {n:'任务分流',d:'本地优先、云端兜底，敏感数据不出端'},
+            {n:'专家流式',d:'百 B 级 MoE 权重分片流式载入手机，按 token 调度'},
+            {n:'端侧 Agent',d:'手机本地选动作，任务 harness 在端或云执行'}
+          ],products:[
+            {name:'Millie 2（177B 手机端流式）',type:'open',desc:'iPhone 上 8.84 tok/s、首 512 token 13.73 tok/s；AndroidWorld 69.0、WebArena Lite 64.3，逼近服务器端父模型',url:'https://arxiv.org/pdf/2611.41874v3',cap:'专家流式'},
+            {name:'中国信通院端侧智能报告（2026）',type:'open',desc:'把端侧智能定义为本地为主、端云协同的融合形态，2026-2030 进入端侧智能体阶段',url:'https://www.caict.ac.cn/kxyj/qwfb/ztbg/202610/P020261022371696745607.pdf',cap:'任务分流'},
+            {name:'llama.cpp / MNN / GENIE 运行时',type:'open',desc:'统一 4-bit 权重格式，CPU、GPU、NPU 三后端可切，是端云同构的落地基础',url:'https://arxiv.org/pdf/2607.05475v2',cap:'端侧 Agent'}
           ]}
         ]}
       ]},
@@ -3000,6 +3110,7 @@ const OVERVIEW_LAYERS = [
     {name:'训练方法',desc:'预训练/微调/对齐/规模化架构',techs:['预训练','SFT','RLHF/DPO','MoE','蒸馏']},
     {name:'推理优化',desc:'量化/缓存/端云一体，降本增效',techs:['量化','KV Cache','投机采样','端云一体']},
     {name:'分布式解耦推理',desc:'PD 分离 / 专家并行 / KV 分层，集群级吞吐',techs:['PD 分离','Wide EP','KV 分层','以存代算']},
+    {name:'端侧推理与端云协同',desc:'3B 常驻、20-30B 稀疏加载，端侧 Agent 与云端分工',techs:['AFM 3','稀疏加载','INT4','混合路由']},
     {name:'安全与溯源',desc:'护栏/红队/注入防御/水印溯源',techs:['Guardrails','Prompt Injection','C2PA','SynthID']}
   ]},
   {num:'L5',name:'数据架构',color:'l5',modules:[
@@ -3023,10 +3134,12 @@ const OVERVIEW_LAYERS = [
     {name:'存储与内存',desc:'高带宽内存与新型存储互连',techs:['HBM','SSD','CXL','内存池化']},
     {name:'内存墙突破',desc:'HBM4 / HBF / PIM 从带宽与容量两端破墙',techs:['HBM4E','HBF','PIM','CXL 4.0']},
     {name:'算力系统',desc:'超节点/集群/液冷/算电协同',techs:['AI超节点','智算集群','液冷','光互连','算电协同']},
+    {name:'800V 直流供电',desc:'中压直转 800VDC + SST，2027 支撑 1MW 机架',techs:['800 VDC','SST','GaN PDB','45℃ 液冷']},
     {name:'封装与互连',desc:'CoWoS/芯粒封装与NVLink/UALink/ESUN scale-up互联',techs:['CoWoS','UCIe','Chiplet','NVLink','UALink','ESUN']},
   ]},
   {num:'L2',name:'网络与边缘',color:'l2',modules:[
-    {name:'通信网络',desc:'移动通信与无线接入演进',techs:['5G/6G','WiFi7','卫星通信','NTN']},
+    {name:'通信网络',desc:'移动通信与无线接入演进',techs:['5G-A','Rel-21','Wi-Fi 8','NTN']},
+    {name:'无线新代际（2026-2028）',desc:'Wi-Fi 8 拼可靠性、卫星直连存量手机，标准与商用同时推进',techs:['Wi-Fi 8','UHR','D2D','NR-NTN']},
     {name:'数据中心网络',desc:'高性能无损网络与智能网卡',techs:['InfiniBand','RoCE','DPU','无损网络','CPO']},
     {name:'Scale-up 与光互连',desc:'UALink / CPO / OCS 重构 AI 集群互连',techs:['UALink','CPO','OCS','1.6T']},
     {name:'边缘计算',desc:'边缘推理/云边协同/算力下沉',techs:['边缘计算','MEC','云边协同','边缘推理']}
